@@ -41,3 +41,4 @@ int	parse_int(const char *s, int *out)
 	*out = (int)(sign * n);
 	return (1);
 }
+

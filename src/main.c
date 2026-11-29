@@ -1,9 +1,32 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-int main(int ac, char **av)
+static void	print_stack(t_stack *stack)
 {
-	char **arg
+	while (stack)
+	{
+		printf("%d", stack->value);
+		if (stack->next)
+			printf(" -> ");
+		stack = stack->next;
+	}
+	printf("\n");
+}
+
+int	main(int argc, char **argv)
+{
+	t_stack	*a;
+
+	a = NULL;
+	if (!process_argv(argc, argv, &a))
+	{
+		printf("No arguments provided (argc < 2).\n");
+		return (0);
+	}
+	printf("Stack A parsed successfully:\n");
+	print_stack(a);
+	free_stack(&a);
+	return (0);
 }
 
 // static int	is_duplicate(char **argv)
