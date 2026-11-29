@@ -1,0 +1,72 @@
+#include "push_swap.h"
+#include <stdio.h>
+
+int main(int ac, char **av)
+{
+	char **arg
+}
+
+// static int	is_duplicate(char **argv)
+// {
+// 	int	i;
+// 	int	j;
+
+// 	i = 1;
+// 	while (argv[i])
+// 	{
+// 		j = i + 1;
+// 		while (argv[j])
+// 		{
+// 			if (ft_strcmp(argv[i], argv[j]) == 0)
+// 				return (1);
+// 			j++;
+// 		}
+// 		i++;
+// 	}
+// 	return (0);
+// }
+
+// int is_correct(char **argv)
+// {
+// 	int i;
+
+// 	i = 1;
+// 	while(argv[i])
+// 	{
+// 		if(!parse_int(argv[i]))
+// 			return(0);
+// 		i++;
+// 	}
+// 	if(is_duplicate(argv))
+// 		return(0);
+// 	return(1);
+// }
+
+// int	main(int argc, char **argv)
+// {
+// 	if (argc < 2)
+// 		printf("no command line was passed\n");
+// 	if (is_duplicate(argv))
+// 		printf("duplicate found\n");
+// 	else
+// 		printf("no duplicates\n");
+// 	return (0);
+// }
+
+// int	main(int argc, char **argv)
+// {
+// 	int i;
+// 	int value;
+
+// 	i = 1;
+// 	if (argc < 2)
+// 		printf("no command line was passed\n");
+// 	while (i < argc)
+// 	{
+// 		if (parse_int(argv[i], &value))
+// 			printf("Parsed integer: %d\n", value);
+// 		else
+// 			printf("Invalid integer: %s\n", argv[i]);
+// 		i++;
+// 	}
+// }

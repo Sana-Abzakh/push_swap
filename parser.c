@@ -1,0 +1,43 @@
+#include "push_swap.h"
+
+//parse flags function to be added
+
+// ps_atoi function
+
+static int	sign_check(const char *s, int *i)
+{
+	int	sign;
+
+	sign = 1;
+	if (s[*i] == '-' || s[*i] == '+')
+	{
+		if (s[*i] == '-')
+			sign = -1;
+		(*i)++;
+	}
+	return (sign);
+}
+
+int	parse_int(const char *s, int *out)
+{
+	int		i;
+	long	n;
+	int		sign;
+
+	i = 0;
+	n = 0;
+	sign = sign_check(s, &i);
+	if (!s[i])
+		return (0);
+	while (s[i])
+	{
+		if (!ft_isdigit(s[i]))
+			return (0);
+		n = n * 10 + (s[i] - '0');
+		if ((sign == 1 && n > INT_MAX) || (sign == -1 && -n < INT_MIN))
+			return (0);
+		i++;
+	}
+	*out = (int)(sign * n);
+	return (1);
+}
