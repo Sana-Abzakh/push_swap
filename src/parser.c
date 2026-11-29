@@ -42,3 +42,20 @@ int	parse_int(const char *s, int *out)
 	return (1);
 }
 
+// int	main(int argc, char **argv)
+// {
+// 	int i;
+// 	int value;
+
+// 	i = 1;
+// 	if (argc < 2)
+// 		printf("no command line was passed\n");
+// 	while (i < argc)
+// 	{
+// 		if (parse_int(argv[i], &value))
+// 			printf("Parsed integer: %d\n", value);
+// 		else
+// 			printf("Invalid integer: %s\n", argv[i]);
+// 		i++;
+// 	}
+// }
