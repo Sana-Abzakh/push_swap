@@ -26,5 +26,6 @@ void				free_stack(t_stack **stack);
 int					has_duplicate(t_stack *a, int value);
 int					stack_size(t_stack *stack);
 int					has_duplicate(t_stack *a, int value);
+int					parse_strat(int ac, char **av, int *strat);
 
 #endif

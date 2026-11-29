@@ -1,8 +1,39 @@
 #include "push_swap.h"
 
-//parse flags function to be added
+static int	get_strat(char *s)
+{
+	if (ft_strcmp(s, "--adaptive") == 0)
+		return (1);
+	if (ft_strcmp(s, "--simple") == 0)
+		return (2);
+	if (ft_strcmp(s, "--medium") == 0)
+		return (3);
+	if (ft_strcmp(s, "--complex") == 0)
+		return (4);
+	return (0);
+}
 
-// ps_atoi function
+int	parse_strat(int ac, char **av, int *strat)
+{
+	int	i;
+	int	flag;
+
+	*strat = 0;
+	i = 1;
+	while (i < ac)
+	{
+		flag = get_strat(av[i]);
+		if (flag == 0)
+			break ;
+		if (*strat != 0)
+			return (-1);
+		*strat = flag;
+		i++;
+	}
+	if (i >= ac)
+		return (-1);
+	return (i);
+}
 
 static int	sign_check(const char *s, int *i)
 {
