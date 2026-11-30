@@ -10,7 +10,6 @@ t_stack	*node_new(int value)
 	node->value = value;
 	node->index = -1;
 	node->next = NULL;
-	node->prev = NULL;
 	return (node);
 }
 
@@ -25,8 +24,6 @@ t_stack	*stack_last(t_stack *stack)
 
 void	stack_add_back(t_stack **stack, t_stack *new)
 {
-	t_stack	*last;
-
 	if (!stack || !new)
 		return ;
 	if (!*stack)
@@ -34,9 +31,8 @@ void	stack_add_back(t_stack **stack, t_stack *new)
 		*stack = new;
 		return ;
 	}
-	last = stack_last(*stack);
-	last->next = new;
-	new->prev = last;
+	else
+		stack_last(*stack)->next = new;
 }
 
 void	free_stack(t_stack **stack)
@@ -56,7 +52,7 @@ void	free_stack(t_stack **stack)
 
 int	stack_size(t_stack *stack)
 {
-	int size;
+	int	size;
 
 	size = 0;
 	while (stack)
