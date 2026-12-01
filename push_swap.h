@@ -1,7 +1,8 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft.h"
+# include "libft/libft.h"
+# include "ft_printf/ft_printf.h"
 # include <fcntl.h>
 # include <limits.h>
 # include <stddef.h>
@@ -26,5 +27,6 @@ int					has_duplicate(t_stack *a, int value);
 int					stack_size(t_stack *stack);
 int					has_duplicate(t_stack *a, int value);
 int					parse_strat(int ac, char **av, int *strat);
+t_stack				*stack_last(t_stack *stack);
 
 #endif

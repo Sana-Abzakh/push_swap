@@ -62,7 +62,7 @@ int	ft_printf(const char *formats, ...)
 	va_end(args);
 	return (count);
 }
-
+/*
 int main()
 {
     ft_printf("Hello World\n");
@@ -76,7 +76,6 @@ int main()
     ft_printf("Percent: %%\n");
 }
 
-/*
 char ft_print(int c, ...)
 {
     va_list args;
