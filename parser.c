@@ -3,14 +3,18 @@
 static int	get_strat(char *s)
 {
 	if (ft_strcmp(s, "--adaptive") == 0)
-		return (1);
-	if (ft_strcmp(s, "--simple") == 0)
-		return (2);
-	if (ft_strcmp(s, "--medium") == 0)
-		return (3);
-	if (ft_strcmp(s, "--complex") == 0)
-		return (4);
-	return (0);
+		return (STRATEGY_ADAPTIVE);
+	else if (ft_strcmp(s, "--simple") == 0)
+		return (STRATEGY_SIMPLE);
+	else if (ft_strcmp(s, "--medium") == 0)
+		return (STRATEGY_MEDIUM);
+	else if (ft_strcmp(s, "--complex") == 0)
+		return (STRATEGY_COMPLEX);
+	else if (ft_strcmp(s, "--bench") == 0)
+		return (0);
+	else
+		return (0);
+	return (1);
 }
 
 int	parse_strat(int ac, char **av, int *strat)

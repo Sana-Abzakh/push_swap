@@ -9,12 +9,23 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# define STRATEGY_ADAPTIVE 0
+# define STRATEGY_SIMPLE 1
+# define STRATEGY_MEDIUM 2
+# define STRATEGY_COMPLEX 3
+
 typedef struct s_stack
 {
 	int				value;
 	int				index;
 	struct s_stack	*next;
 }					t_stack;
+
+typedef struct s_ps
+{
+	int				strat;
+	int				bench;
+}					t_ps;
 
 double				disorder(t_stack *a);
 int					parse_int(const char *s, int *out);

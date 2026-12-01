@@ -8,7 +8,7 @@ RM			= rm -f
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRCS		= main.c utils.c parser.c create_stack.c stack.c
+SRCS		= main.c disorder.c parser.c create_stack.c parse_argv.c test.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
