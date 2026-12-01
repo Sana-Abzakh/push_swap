@@ -11,7 +11,8 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 FT_PRINTF_DIR	= ft_printf
 FT_PRINTF		= $(FT_PRINTF_DIR)/ft_printf.a
 
-SRCS		= main.c utils.c parser.c create_stack.c stack.c
+SRCS		= main.c disorder.c parser.c create_stack.c parse_argv.c test.c
+
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
