@@ -6,12 +6,10 @@
 /*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 12:47:08 by taabdelh          #+#    #+#             */
-/*   Updated: 2026/10/27 12:47:11 by taabdelh         ###   ########.fr       */
+/*   Updated: 2026/11/03 11:53:48 by taabdelh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdarg.h>
-#include <unistd.h>
 #include "ft_printf.h"
 
 int	ft_conversion(char type, va_list *args)
@@ -46,6 +44,8 @@ int	ft_printf(const char *formats, ...)
 	va_start(args, formats);
 	i = 0;
 	count = 0;
+	if (!formats)
+		return (-1);
 	while (formats[i] != '\0')
 	{
 		if (formats[i] == '%' && formats[i + 1] != '\0')
@@ -65,37 +65,31 @@ int	ft_printf(const char *formats, ...)
 /*
 int main()
 {
+	int c = 0;
+
     ft_printf("Hello World\n");
     ft_printf("Character: %c\n", 'A');
     ft_printf("String: %s\n", "42 Amman");
-    ft_printf("Pointer: %p\n", NULL);
+	ft_printf("Pointer: %p \n", &c);
+    ft_printf("Pointer: %p %p\n", NULL, 0);
     ft_printf("Integer: %d\n", -2147483648);
+    ft_printf("Integer: %d\n", INT_MAX);
+    ft_printf("Integer: %d\n", INT_MIN);
     ft_printf("Unsigned: %u\n", 4294967295u);
     ft_printf("Hex: %x\n", 255);
     ft_printf("HEX: %X\n", 255);
     ft_printf("Percent: %%\n");
+    printf("Hello World\n");
+    printf("Character: %c\n", 'A');
+    printf("String: %s\n", "42 Amman");
+	printf("Pointer: %p \n", &c);
+    printf("Pointer: %p %p\n", NULL, (void *) 0);
+    printf("Integer: %ld\n", -2147483648);
+    printf("Integer: %d\n", INT_MAX);
+    printf("Integer: %d\n", INT_MIN);
+    printf("Unsigned: %u\n", 4294967295u);
+    printf("Hex: %x\n", 255);
+    printf("HEX: %X\n", 255);
+    printf("Percent: %%\n");
 }
-
-char ft_print(int c, ...)
-{
-    va_list args;
-    va_start(args, c);
-
-    c = (char) c;
-    write(1, &c, 1);
-
-    char c_c = (char)va_arg(args, int);
-    while (c_c != 0)
-    {
-        write(1, &c_c, 1);
-        c_c = (char)va_arg(args, int);
-    }
-    va_end(args);
-    return c;
-}
-
-int main()
-{
-    ft_print('b', 'u', 'a', 'd', '\0');
-    return 0;
-}*/
+*/
