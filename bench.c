@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:18:29 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/02 19:48:03 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/02 20:12:38 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,37 @@ static void	print_strategy_name(int strategy, int fd)
 		ft_putstr_fd("Adaptive", fd);
 }
 
-// print operations
+static void	print_op_line1(t_ops *ops, int fd)
+{
+	ft_putstr_fd("[bench] sa: ", fd);
+	ft_putnbr_fd(ops->sa, fd);
+	ft_putstr_fd(" sb: ", fd);
+	ft_putnbr_fd(ops->sb, fd);
+	ft_putstr_fd(" ss: ", fd);
+	ft_putnbr_fd(ops->ss, fd);
+	ft_putstr_fd(" pa: ", fd);
+	ft_putnbr_fd(ops->pa, fd);
+	ft_putstr_fd(" pb: ", fd);
+	ft_putnbr_fd(ops->pb, fd);
+	ft_putchar_fd('\n', fd);
+}
 
-//
-//
-//
-
-// print bench
+static void	print_op_line2(t_ops *ops, int fd)
+{
+	ft_putstr_fd("[bench] ra: ", fd);
+	ft_putnbr_fd(ops->ra, fd);
+	ft_putstr_fd(" rb: ", fd);
+	ft_putnbr_fd(ops->rb, fd);
+	ft_putstr_fd(" rr: ", fd);
+	ft_putnbr_fd(ops->rr, fd);
+	ft_putstr_fd(" rra: ", fd);
+	ft_putnbr_fd(ops->rra, fd);
+	ft_putstr_fd(" rrb: ", fd);
+	ft_putnbr_fd(ops->rrb, fd);
+	ft_putstr_fd(" rrr: ", fd);
+	ft_putnbr_fd(ops->rrr, fd);
+	ft_putchar_fd('\n', fd);
+}
 
 void	print_bench(t_ps *ps, double disorder)
 {
@@ -57,26 +81,24 @@ void	print_bench(t_ps *ps, double disorder)
 	print_strategy_name(ps->strat, 2);
 	ft_putchar_fd('\n', 2);
 	ft_putstr_fd("[bench] total_ops: ", 2);
-	//ft_putnbr_fd()
+	ft_putnbr_fd(ps->ops.total, 2);
 	ft_putchar_fd('\n', 2);
-	//operation lines here
+	print_op_line1(&ps->ops, 2);
+	print_op_line2(&ps->ops, 2);
 }
 
-int	main(void)
-{
-	print_disorder(0.5754, 2);
-	print_strategy_name(0, 2);
-	ft_putchar_fd('\n', 2);
-
-	print_disorder(0.4905, 2);
-	print_strategy_name(1, 2);
-	ft_putchar_fd('\n', 2);
-
-	print_disorder(0.29, 2);
-	print_strategy_name(2, 2);
-	ft_putchar_fd('\n', 2);
-
-	// 	print_disorder(0.9999, 2);
-	// 	print_strategy_name(3, 2);
-	// 	ft_putchar_fd('\n', 2);
-	// }
+// int	main(void)
+// {
+// 	print_disorder(0.5754, 2);
+// 	print_strategy_name(0, 2);
+// 	ft_putchar_fd('\n', 2);
+// 	print_disorder(0.4905, 2);
+// 	print_strategy_name(1, 2);
+// 	ft_putchar_fd('\n', 2);
+// 	print_disorder(0.29, 2);
+// 	print_strategy_name(2, 2);
+// 	ft_putchar_fd('\n', 2);
+// 	print_disorder(0.9999, 2);
+// 	print_strategy_name(3, 2);
+// 	ft_putchar_fd('\n', 2);
+// }

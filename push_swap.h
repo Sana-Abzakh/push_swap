@@ -3,19 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:19:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/02 16:49:49 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/02 21:26:22 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/libft.h"
 # include "ft_printf/ft_printf.h"
+# include "libft/libft.h"
 # include <fcntl.h>
 # include <limits.h>
 # include <stddef.h>
@@ -35,10 +34,29 @@ typedef struct s_stack
 	struct s_stack	*next;
 }					t_stack;
 
+typedef struct s_ops
+{
+	int				sa;
+	int				sb;
+	int				ss;
+	int				pa;
+	int				pb;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+	int				total;
+}					t_ops;
+
 typedef struct s_ps
 {
+	t_stack *a; //head of stack a
+	t_stack *b; //head of stack b
 	int				strat;
 	int				bench;
+	t_ops			ops;
 }					t_ps;
 
 double				disorder(t_stack *a);
@@ -53,20 +71,20 @@ int					has_duplicate(t_stack *a, int value);
 int					parse_strat(int ac, char **av, int *strat);
 t_stack				*stack_last(t_stack *stack);
 /*op*/
-void   sa(t_stack **stack_a);
-void    sb(t_stack **stack_b);
-void    ss(t_stack **stack_a, t_stack **stack_b);
-void    pa(t_stack **stack_b, t_stack **stack_a);
-void    pb(t_stack **stack_a, t_stack **stack_b);
-void    ra(t_stack **stack_a);
-void    rb(t_stack **stack_b);
-void    rr(t_stack **stack_a, t_stack **stack_b);
-t_stack	*stack_before_last(t_stack *stack);
-void    rra(t_stack **stack_a);
-void    rrb(t_stack **stack_b);
-void    rrr(t_stack **stack_a, t_stack **stack_b);
+void				sa(t_stack **stack_a);
+void				sb(t_stack **stack_b);
+void				ss(t_stack **stack_a, t_stack **stack_b);
+void				pa(t_stack **stack_b, t_stack **stack_a);
+void				pb(t_stack **stack_a, t_stack **stack_b);
+void				ra(t_stack **stack_a);
+void				rb(t_stack **stack_b);
+void				rr(t_stack **stack_a, t_stack **stack_b);
+t_stack				*stack_before_last(t_stack *stack);
+void				rra(t_stack **stack_a);
+void				rrb(t_stack **stack_b);
+void				rrr(t_stack **stack_a, t_stack **stack_b);
 
-void	sort_two(t_stack **stack_a);
-void    print_stack(t_stack *stack);
+void				sort_two(t_stack **stack_a);
+void				print_stack(t_stack *stack);
 
 #endif
