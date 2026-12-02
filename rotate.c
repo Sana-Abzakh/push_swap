@@ -1,33 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rotate.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:30:18 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/02 12:31:58 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void    ra(t_stack **stack_a)
+void	ra(t_stack **stack_a)
 {
-    t_stack *temp;
+	t_stack	*temp;
 
-    if (!stack_a || !*stack_a || !(*stack_a)->next)
+	if (!stack_a || !*stack_a || !(*stack_a)->next)
 		return ;
-    temp = *stack_a;
-    *stack_a = temp->next;
-    temp->next = NULL;
-    stack_last(*stack_a)->next = temp;
+	temp = *stack_a;
+	*stack_a = temp->next;
+	temp->next = NULL;
+	stack_last(*stack_a)->next = temp;
 }
 
-void    rb(t_stack **stack_b)
+void	rb(t_stack **stack_b)
 {
-    t_stack *temp;
+	t_stack	*temp;
 
-    if (!stack_b || !*stack_b || !(*stack_b)->next)
+	if (!stack_b || !*stack_b || !(*stack_b)->next)
 		return ;
-    temp = *stack_b;
-    *stack_b = temp->next;
-    temp->next = NULL;
-    stack_last(*stack_b)->next = temp;
+	temp = *stack_b;
+	*stack_b = temp->next;
+	temp->next = NULL;
+	stack_last(*stack_b)->next = temp;
 }
 
-void    rr(t_stack **stack_a, t_stack **stack_b)
+void	rr(t_stack **stack_a, t_stack **stack_b)
 {
-    ra(stack_a);
-    rb(stack_b);
+	ra(stack_a);
+	rb(stack_b);
 }
 
 /*

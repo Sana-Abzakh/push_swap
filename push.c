@@ -1,27 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:20:51 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/02 12:26:16 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void    pa(t_stack **stack_b, t_stack **stack_a)
+void	pa(t_stack **stack_b, t_stack **stack_a)
 {
-    t_stack *temp;
+	t_stack	*temp;
 
-    if(!stack_b || !stack_a || !*stack_b)
-        return ;
-    temp = *stack_b;
-    *stack_b = temp->next;
-    temp->next =*stack_a;
-    *stack_a = temp;
+	if (!stack_b || !stack_a || !*stack_b)
+		return ;
+	temp = *stack_b;
+	*stack_b = temp->next;
+	temp->next = *stack_a;
+	*stack_a = temp;
 }
 
-void    pb(t_stack **stack_a, t_stack **stack_b)
+void	pb(t_stack **stack_a, t_stack **stack_b)
 {
-    t_stack *temp;
+	t_stack	*temp;
 
-    if(!stack_a || !stack_b || !*stack_a)
-        return ;
-    temp = *stack_a;
-    *stack_a = temp->next;
-    temp->next =*stack_b;
-    *stack_b = temp;
+	if (!stack_a || !stack_b || !*stack_a)
+		return ;
+	temp = *stack_a;
+	*stack_a = temp->next;
+	temp->next = *stack_b;
+	*stack_b = temp;
 }
 
 /*

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:32:19 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/02 12:35:24 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack	*stack_before_last(t_stack *stack)
@@ -9,34 +21,34 @@ t_stack	*stack_before_last(t_stack *stack)
 	return (stack);
 }
 
-void    rra(t_stack **stack_a)
+void	rra(t_stack **stack_a)
 {
-    t_stack *temp;
+	t_stack	*temp;
 
-    if (!stack_a || !*stack_a || !(*stack_a)->next)
+	if (!stack_a || !*stack_a || !(*stack_a)->next)
 		return ;
-    temp = stack_last(*stack_a);
-    stack_before_last(*stack_a)->next = NULL;
-    temp->next = *stack_a;
-    *stack_a = temp;
+	temp = stack_last(*stack_a);
+	stack_before_last(*stack_a)->next = NULL;
+	temp->next = *stack_a;
+	*stack_a = temp;
 }
 
-void    rrb(t_stack **stack_b)
+void	rrb(t_stack **stack_b)
 {
-    t_stack *temp;
+	t_stack	*temp;
 
-    if (!stack_b || !*stack_b || !(*stack_b)->next)
-        return;
-    temp = stack_last(*stack_b);
-    stack_before_last(*stack_b)->next = NULL;
-    temp->next = *stack_b;
-    *stack_b = temp;
+	if (!stack_b || !*stack_b || !(*stack_b)->next)
+		return ;
+	temp = stack_last(*stack_b);
+	stack_before_last(*stack_b)->next = NULL;
+	temp->next = *stack_b;
+	*stack_b = temp;
 }
 
-void    rrr(t_stack **stack_a, t_stack **stack_b)
+void	rrr(t_stack **stack_a, t_stack **stack_b)
 {
-    rra(stack_a);
-    rrb(stack_b);
+	rra(stack_a);
+	rrb(stack_b);
 }
 /*
 void    print_stack(t_stack *stack)

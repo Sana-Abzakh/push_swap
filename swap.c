@@ -1,41 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   swap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:26:53 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/02 12:29:54 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void   sa(t_stack **stack_a)
+void	sa(t_stack **stack_a)
 {
-    t_stack *temp;
-    t_stack *first;
-    t_stack *second;
+	t_stack	*temp;
+	t_stack	*first;
+	t_stack	*second;
 
-    if (!stack_a || !*stack_a || !(*stack_a)->next)
-        return ;
-    first = *stack_a;
-    temp = first->next;
-    second = temp->next;
-    first->next = second;
-    *stack_a = temp;
-    temp->next = first;
+	if (!stack_a || !*stack_a || !(*stack_a)->next)
+		return ;
+	first = *stack_a;
+	temp = first->next;
+	second = temp->next;
+	first->next = second;
+	*stack_a = temp;
+	temp->next = first;
 }
 
-void    sb(t_stack **stack_b)
+void	sb(t_stack **stack_b)
 {
-    t_stack *temp;
-    t_stack *first;
-    t_stack *second;
+	t_stack	*temp;
+	t_stack	*first;
+	t_stack	*second;
 
-    if(!stack_b || !*stack_b || !(*stack_b)->next)
-        return ;
-    first = *stack_b;
-    temp = first->next;
-    second = temp->next;
-    first->next = second;
-    *stack_b = temp;
-    temp->next = first;
+	if (!stack_b || !*stack_b || !(*stack_b)->next)
+		return ;
+	first = *stack_b;
+	temp = first->next;
+	second = temp->next;
+	first->next = second;
+	*stack_b = temp;
+	temp->next = first;
 }
 
-void    ss(t_stack **stack_a, t_stack **stack_b)
+void	ss(t_stack **stack_a, t_stack **stack_b)
 {
-    ft_sa(stack_a);
-    ft_sb(stack_b);
+	ft_sa(stack_a);
+	ft_sb(stack_b);
 }
 /*
 void    print_stack(t_stack *stack)
