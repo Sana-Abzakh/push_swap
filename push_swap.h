@@ -6,7 +6,7 @@
 /*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:19:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/02 14:19:38 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:49:49 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,7 @@ void    rra(t_stack **stack_a);
 void    rrb(t_stack **stack_b);
 void    rrr(t_stack **stack_a, t_stack **stack_b);
 
+void	sort_two(t_stack **stack_a);
+void    print_stack(t_stack *stack);
 
 #endif

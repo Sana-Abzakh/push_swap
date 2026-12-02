@@ -6,7 +6,7 @@
 /*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:19:11 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/02 14:19:13 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:45:03 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,15 @@ static void	free_split(char **split)
 {
 	int	i;
 
+	if (!split)
+		return ;
 	i = 0;
 	while (split[i])
 	{
 		free(split[i]);
 		i++;
 	}
+	free (split);
 }
 
 static void	exit_error(char **split, t_stack **a)

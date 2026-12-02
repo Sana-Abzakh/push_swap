@@ -6,7 +6,7 @@
 #    By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 14:19:20 by sabzakh           #+#    #+#              #
-#    Updated: 2026/12/02 14:19:21 by sabzakh          ###   ########.fr        #
+#    Updated: 2026/12/02 16:37:34 by sabzakh          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,7 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 FT_PRINTF_DIR	= ft_printf
 FT_PRINTF		= $(FT_PRINTF_DIR)/printf.a
 
-SRCS		= main.c disorder.c parser.c create_stack.c parse_argv.c test.c
+SRCS		= main.c disorder.c parser.c create_stack.c parse_argv.c test.c push.c swap.c rotate.c reverse_rotate.c
 
 OBJS		= $(SRCS:.c=.o)
 
