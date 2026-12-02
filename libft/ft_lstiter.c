@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstiter.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 23:18:51 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/10/27 13:21:47 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/02 14:21:40 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,6 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 		lst = lst->next;
 	}
 }
-#include "libft.h"
-#include <stdio.h>
 
 void	ft_toupperlst(void *content)
 {
@@ -38,38 +36,38 @@ void	ft_toupperlst(void *content)
 	}
 }
 
-int	main(void)
-{
-	t_list *n1;
-	t_list *n2;
-	t_list *n3;
-	t_list *tmp;
+// int	main(void)
+// {
+// 	t_list *n1;
+// 	t_list *n2;
+// 	t_list *n3;
+// 	t_list *tmp;
 
-	n1 = ft_lstnew(ft_strdup("hello"));
-	n2 = ft_lstnew(ft_strdup("world"));
-	n3 = ft_lstnew(ft_strdup("42"));
-	n1->next = n2;
-	n2->next = n3;
+// 	n1 = ft_lstnew(ft_strdup("hello"));
+// 	n2 = ft_lstnew(ft_strdup("world"));
+// 	n3 = ft_lstnew(ft_strdup("42"));
+// 	n1->next = n2;
+// 	n2->next = n3;
 
-	printf("before iter:\n");
-	tmp = n1;
-	while (tmp)
-	{
-		printf("%s\n", (char *)tmp->content);
-		tmp = tmp->next;
-	}
+// 	printf("before iter:\n");
+// 	tmp = n1;
+// 	while (tmp)
+// 	{
+// 		printf("%s\n", (char *)tmp->content);
+// 		tmp = tmp->next;
+// 	}
 
-	ft_lstiter(n1, ft_toupperlst);
+// 	ft_lstiter(n1, ft_toupperlst);
 
-	printf("after iter:\n");
-	tmp = n1;
-	while (tmp)
-	{
-		printf("%s\n", (char *)tmp->content);
-		tmp = tmp->next;
-	}
+// 	printf("after iter:\n");
+// 	tmp = n1;
+// 	while (tmp)
+// 	{
+// 		printf("%s\n", (char *)tmp->content);
+// 		tmp = tmp->next;
+// 	}
 
-	ft_lstclear(&n1, free);
+// 	ft_lstclear(&n1, free);
 
-	return (0);
-}
+// 	return (0);
+// }

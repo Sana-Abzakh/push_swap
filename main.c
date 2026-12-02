@@ -1,15 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 14:18:53 by sabzakh           #+#    #+#             */
+/*   Updated: 2026/12/02 14:18:56 by sabzakh          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-static void	print_stack(t_stack *stack)
+void	print_stack(t_stack *stack)
 {
 	while (stack)
 	{
-		printf("%d", stack->value);
+		ft_printf("%d", stack->value);
 		if (stack->next)
-			printf(" -> ");
+			ft_printf(" -> ");
 		stack = stack->next;
 	}
-	printf("\n");
+	ft_printf("\n");
 }
 
 int	main(int ac, char **av)
@@ -31,11 +43,11 @@ int	main(int ac, char **av)
 		return (1);
 	printf("Stack A parsed successfully:\n");
 	print_stack(a);
-	if (strat == 2)
+	if (strat == 1)
 		printf("simple strat\n");
-	else if (strat == 3)
+	else if (strat == 2)
 		printf("medium strat\n");
-	else if (strat == 4)
+	else if (strat == 3)
 		printf("complex strat\n");
 	else
 		printf("adaptive strat\n");

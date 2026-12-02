@@ -3,14 +3,14 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+         #
+#    By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 10:27:04 by taabdelh          #+#    #+#              #
-#    Updated: 2026/11/03 10:27:10 by taabdelh         ###   ########.fr        #
+#    Updated: 2026/12/02 14:01:51 by sabzakh          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libftprintf.a
+NAME = printf.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 AR = ar

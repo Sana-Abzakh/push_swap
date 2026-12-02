@@ -1,4 +1,16 @@
-//#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 14:18:44 by sabzakh           #+#    #+#             */
+/*   Updated: 2026/12/02 14:18:48 by sabzakh          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/#include "push_swap.h"
 #include <stdio.h>
 
 void	ft_selection_sort(int arr[], int n)
@@ -29,28 +41,28 @@ void	ft_selection_sort(int arr[], int n)
 	}
 }
 
-// void	printarray(int arr[], int n)
-// {
-// 	int	i;
+void	printarray(int arr[], int n)
+{
+	int	i;
 
-// 	i = 0;
-// 	while (i < n)
-// 	{
-// 		printf("%d ", arr[i]);
-// 		i++;
-// 	}
-// 	printf("\n");
-// }
-// int	main(void)
-// {
-// 	int n;
+	i = 0;
+	while (i < n)
+	{
+		printf("%d ", arr[i]);
+		i++;
+	}
+	printf("\n");
+}
+int	main(void)
+{
+	int n;
 
-// 	int arr[] = {64, 25, 12, 22, 11};
-// 	n = sizeof(arr) / sizeof(arr[0]);
-// 	printf("original array: ");
-// 	printarray(arr, n);
+	int arr[] = {64, 25, 12, 22, 11};
+	n = sizeof(arr) / sizeof(arr[0]);
+	printf("original array: ");
+	printarray(arr, n);
 
-// 	ft_selection_sort(arr, n);
-// 	printf("sorted array: \n");
-// 	printarray(arr, n);
-// }
+	ft_selection_sort(arr, n);
+	printf("sorted array: \n");
+	printarray(arr, n);
+}
