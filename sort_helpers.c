@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:53:19 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/03 14:50:47 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/03 16:46:32 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,18 +62,6 @@ t_stack	*get_max(t_stack *stack)
 	return (max);
 }
 
-int	get_index(t_stack *stack, t_stack *target)
-{
-	int	index;
-
-	index = 0;
-	while (stack && stack != target)
-	{
-		index++;
-		stack = stack->next;
-	}
-	retuen(index);
-}
 // int	main(void)
 // {
 // 	t_stack *a = node_new(1);
