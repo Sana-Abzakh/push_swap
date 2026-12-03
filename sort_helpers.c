@@ -6,11 +6,29 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:53:19 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/02 21:55:40 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/03 14:50:47 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	sort_two(t_stack **stack)
+{
+	if ((*stack)->value > (*stack)->next->value)
+		sa(stack);
+}
+
+void	sort_three(t_stack **stack)
+{
+	if ((*stack)->value > (*stack)->next->value)
+		sa(stack);
+	if ((*stack)->next->value > (*stack)->next->next->value)
+	{
+		rra(stack);
+		if ((*stack)->value > (*stack)->next->value)
+			sa(stack);
+	}
+}
 
 t_stack	*get_min(t_stack *stack)
 {
@@ -44,6 +62,18 @@ t_stack	*get_max(t_stack *stack)
 	return (max);
 }
 
+int	get_index(t_stack *stack, t_stack *target)
+{
+	int	index;
+
+	index = 0;
+	while (stack && stack != target)
+	{
+		index++;
+		stack = stack->next;
+	}
+	retuen(index);
+}
 // int	main(void)
 // {
 // 	t_stack *a = node_new(1);

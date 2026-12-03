@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:18:29 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/02 20:12:38 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/03 15:31:53 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	print_disorder(double disorder, int fd)
 static void	print_strategy_name(int strategy, int fd)
 {
 	if (strategy == STRATEGY_SIMPLE)
-		ft_putstr_fd("Simple / O(n²)", fd);
+		ft_putstr_fd("Selection sort / O(n²)", fd);
 	else if (strategy == STRATEGY_MEDIUM)
 		ft_putstr_fd("Medium / O(n√n)", fd);
 	else if (strategy == STRATEGY_COMPLEX)
