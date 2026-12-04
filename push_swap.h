@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:19:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/03 16:47:50 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/04 20:18:33 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# define STRATEGY_NONE -1
 # define STRATEGY_ADAPTIVE 0
 # define STRATEGY_SIMPLE 1
 # define STRATEGY_MEDIUM 2
@@ -68,7 +69,7 @@ void				free_stack(t_stack **stack);
 int					has_duplicate(t_stack *a, int value);
 int					stack_size(t_stack *stack);
 int					has_duplicate(t_stack *a, int value);
-int					parse_strat(int ac, char **av, int *strat);
+int					parse_flags(int argc, char **argv, t_ps *ps);
 t_stack				*stack_last(t_stack *stack);
 /*op*/
 void				sa(t_stack **stack_a);
@@ -85,10 +86,15 @@ void				rrb(t_stack **stack_b);
 void				rrr(t_stack **stack_a, t_stack **stack_b);
 
 void				sort_two(t_stack **stack_a);
+void				sort_three(t_stack **stack);
 void				print_stack(t_stack *stack);
 int					get_index(t_stack *stack, t_stack *target);
 t_stack				*get_min(t_stack *stack);
+t_stack				*get_max(t_stack *stack);
 void				bring_to_top(t_stack **stack, int i, int size);
 void				sort_simple(t_stack **stack_a, t_stack **stack_b);
+void				print_bench(t_ps *ps, double disorder);
+void				print_ops(t_ops *ops, int fd);
+int					is_sorted(t_stack *stack);
 
 #endif

@@ -6,7 +6,7 @@
 #    By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 14:19:20 by sabzakh           #+#    #+#              #
-#    Updated: 2026/12/03 16:49:18 by sabzakh          ###   ########.fr        #
+#    Updated: 2026/12/04 20:24:12 by sabzakh          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,7 +25,8 @@ FT_PRINTF_DIR	= ft_printf
 FT_PRINTF		= $(FT_PRINTF_DIR)/printf.a
 
 SRCS		= main.c disorder.c parser.c create_stack.c parse_argv.c test.c push.c swap.c rotate.c \
-				reverse_rotate.c sort_helpers.c sort_helpers2.c
+				reverse_rotate.c sort_helpers.c sort_helpers2.c complex.c bench_helpers.c simple.c \
+				bench.c
 
 OBJS		= $(SRCS:.c=.o)
 

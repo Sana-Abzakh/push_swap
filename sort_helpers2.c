@@ -22,7 +22,7 @@ void	bring_to_top(t_stack **stack, int i, int size)
 
 int	get_index(t_stack *stack, t_stack *target)
 {
-	int index;
+	int	index;
 
 	index = 0;
 	while (stack && stack != target)
@@ -31,4 +31,15 @@ int	get_index(t_stack *stack, t_stack *target)
 		stack = stack->next;
 	}
 	return (index);
+}
+
+int	is_sorted(t_stack *stack)
+{
+	while (stack && stack->next)
+	{
+		if (stack->value > stack->next->value)
+			return (0);
+		stack = stack->next;
+	}
+	return (1);
 }

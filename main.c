@@ -1,14 +1,95 @@
-// /* ************************************************************************** */
-// /*                                                                            */
-// /*                                                        :::      ::::::::   */
-// /*   main.c                                             :+:      :+:    :+:   */
-// /*                                                    +:+ +:+         +:+     */
-// /*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
-// /*                                                +#+#+#+#+#+   +#+           */
-// /*   Created: 2026/12/02 14:18:53 by sabzakh           #+#    #+#             */
-// /*   Updated: 2026/12/02 14:18:56 by sabzakh          ###   ########.fr       */
-// /*                                                                            */
-// /* ************************************************************************** */
+
+#include "push_swap.h"
+
+// new main
+
+// static void	init_ps(t_ps *ps)
+// {
+// 	ft_bzero(ps, sizeof(t_ps));
+// 	ps->strat = STRATEGY_ADAPTIVE;
+// }
+
+// static void	free_ps(t_ps *ps)
+// {
+// 	free_stack(&ps->a);
+// 	free_stack(&ps->b);
+// }
+
+// /*
+// ** Adaptive: pick strategy from disorder.
+// **   0.00 .. 0.19 -> simple
+// **   0.20 .. 0.49 -> medium
+// **   0.50 .. 1.00 -> complex
+// */
+// static int	adaptive_pick(double dis)
+// {
+// 	if (dis < 0.2)
+// 		return (STRATEGY_SIMPLE);
+// 	if (dis < 0.5)
+// 		return (STRATEGY_MEDIUM);
+// 	return (STRATEGY_COMPLEX);
+// }
+
+// static void	dispatch_sort(t_ps *ps, double dis)
+// {
+// 	int	strat;
+
+// 	strat = ps->strat;
+// 	if (strat == STRATEGY_ADAPTIVE)
+// 		strat = adaptive_pick(dis);
+// 	if (strat == STRATEGY_SIMPLE)
+// 		sort_simple(&ps->a, &ps->b);
+// 	else if (strat == STRATEGY_COMPLEX)
+// 		sort_simple(&ps->a, &ps->b);
+// 	//to be changed later to sort_meduim and sort_complex
+// 	else
+// 		sort_simple(&ps->a, &ps->b);
+// }
+
+// static void	do_sort(t_ps *ps, double dis)
+// {
+// 	int	size;
+
+// 	size = stack_size(ps->a);
+// 	if (!is_sorted(ps->a))
+// 	{
+// 		if (size == 2)
+// 			sort_two(&ps->a);
+// 		else if (size == 3)
+// 			sort_three(&ps->a);
+// 		else
+// 			dispatch_sort(ps, dis);
+// 	}
+// 	if (ps->bench)
+// 		print_bench(ps, dis);
+// }
+
+// int	main(int argc, char **argv)
+// {
+// 	t_ps	ps;
+// 	int		first;
+
+// 	if (argc < 2)
+// 		return (0);
+// 	init_ps(&ps);
+// 	first = parse_flags(argc, argv, &ps);
+// 	if (first < 0)
+// 	{
+// 		ft_putstr_fd("Error\n", 2);
+// 		return (1);
+// 	}
+// 	if (first >= argc)
+// 		return (0);
+// 	/* process_argv expects argv[0] to be a dummy; pass shifted args */
+// 	if (!process_argv(argc - first + 1, argv + first - 1, &ps.a))
+// 	{
+// 		free_ps(&ps);
+// 		return (1);
+// 	}
+// 	do_sort(&ps, disorder(ps.a));
+// 	free_ps(&ps);
+// 	return (0);
+// }
 
 // #include "push_swap.h"
 
