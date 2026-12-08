@@ -1,6 +1,74 @@
 
 #include "push_swap.h"
 
+/*Tasnim V*/
+void	print_stack(t_stack *stack)
+{
+	while (stack)
+	{
+		ft_printf("%d", stack->value);
+		if (stack->next)
+			ft_printf(" -> ");
+		stack = stack->next;
+	}
+	ft_printf("\n");
+}
+
+int	main(int ac, char **av)
+{
+	int		strat;
+	int		s_idx;
+    int		bench;
+	t_stack	*a;
+
+	if (ac < 2)
+		return (0);
+	a = NULL;
+	strat = STRATEGY_ADAPTIVE;
+	bench = 0;
+	s_idx = parse_strat(ac, av, &strat, &bench);
+	if (s_idx == -1)
+		return (write(2, "Error\n", 6), 1);
+	if (!process_argv(ac, av, s_idx, &a))
+	{
+		free_stack(&a);
+		return (1);
+	}
+	push_swap(&a, strat, bench);
+	free_stack(&a);
+	return (0);
+}
+
+
+int	push_swap(t_stack **a, int strat, int bench)
+{
+	t_stack	*b;
+	double	dis;
+	int		selected;
+
+	b = NULL;
+	if (!a || !*a)
+		return (0);
+	dis = disorder(*a);
+	if (is_sorted(*a))
+	{
+		if (bench)
+			print_bench(strat, dis);
+		return (0);
+	}
+	selected = select_strategy(strat, dis);
+	if (selected == STRATEGY_SIMPLE)
+		sort_simple(a, &b);
+	else if (selected == STRATEGY_MEDIUM)
+		sort_medium(a, &b);
+	else if (selected == STRATEGY_COMPLEX)
+		sort_complex(a, &b);
+	if (bench)
+		print_bench(selected, dis);
+	free_stack(&b);
+	return (0);
+}
+/*END Tasnim V*/
 // new main
 
 // static void	init_ps(t_ps *ps)
