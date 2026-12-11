@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: taabdelh <taabdelh@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:19:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/04 20:18:33 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/11 21:12:01 by taabdelh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,5 +96,17 @@ void				sort_simple(t_stack **stack_a, t_stack **stack_b);
 void				print_bench(t_ps *ps, double disorder);
 void				print_ops(t_ops *ops, int fd);
 int					is_sorted(t_stack *stack);
+
+/*medium*/
+void    assign_sort_index(t_stack **stack_a);
+int	get_chunk_size(int size);
+void	process_nchunk(t_stack **stack_a, t_stack **stack_b, int start, int end);
+void    push_chunk(t_stack **stack_a, t_stack **stack_b, int start, int end);
+void    push_all_chunks(t_stack **stack_a, t_stack **stack_b);
+int    get_max_index(t_stack *stack);
+int get_index_position(t_stack *stack, int index);
+void	move_max_to_top(t_stack **stack_b, int position, int size);
+void    push_back_to_a(t_stack **stack_a, t_stack **stack_b);
+void    sort_medium(t_stack **stack_a, t_stack **stack_b);
 
 #endif
