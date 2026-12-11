@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:17:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/11 20:17:38 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/11 23:15:58 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,22 @@ void				print_bench(t_ps *ps, double disorder);
 void				print_ops(t_ops *ops, int fd);
 int					is_sorted(t_stack *stack);
 
+void				sort_complex(t_ps *ps);
+
+#endif
+/*medium*/
+void				assign_sort_index(t_stack **stack_a);
+int					get_chunk_size(int size);
+void				process_nchunk(t_stack **stack_a, t_stack **stack_b,
+						int start, int end);
+void				push_chunk(t_stack **stack_a, t_stack **stack_b, int start,
+						int end);
+void				push_all_chunks(t_stack **stack_a, t_stack **stack_b);
+int					get_max_index(t_stack *stack);
+int					get_index_position(t_stack *stack, int index);
+void				move_max_to_top(t_stack **stack_b, int position, int size);
+void				push_back_to_a(t_stack **stack_a, t_stack **stack_b);
+void				sort_medium(t_stack **stack_a, t_stack **stack_b);
 void				sort_complex(t_ps *ps);
 
 #endif
