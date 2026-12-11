@@ -1,12 +1,12 @@
 #include "push_swap.h"
 
-void	bring_to_top(t_stack **stack, int i, int size)
+void	bring_to_top(t_ps *ps, int i, int size)
 {
 	if (i <= size / 2)
 	{
 		while (i > 0)
 		{
-			ra(stack);
+			do_ra(ps);
 			i--;
 		}
 	}
@@ -14,7 +14,7 @@ void	bring_to_top(t_stack **stack, int i, int size)
 	{
 		while (i < size)
 		{
-			rra(stack);
+			do_rra(ps);
 			i++;
 		}
 	}

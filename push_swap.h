@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: taabdelh <taabdelh@student.42amman.com>    +#+  +:+       +#+        */
+/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 14:19:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/11 21:12:01 by taabdelh         ###   ########.fr       */
+/*   Created: 2026/12/11 20:17:37 by sabzakh           #+#    #+#             */
+/*   Updated: 2026/12/11 23:07:00 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,13 @@ typedef struct s_ops
 
 typedef struct s_ps
 {
-	t_stack *a; //head of stack a
-	t_stack *b; //head of stack b
+	t_stack			*a;
+	t_stack			*b;
+	t_ops			ops;
 	int				strat;
 	int				bench;
-	t_ops			ops;
+	int				size;
+	int				picked;
 }					t_ps;
 
 double				disorder(t_stack *a);
@@ -68,7 +70,6 @@ void				stack_add_back(t_stack **stack, t_stack *new);
 void				free_stack(t_stack **stack);
 int					has_duplicate(t_stack *a, int value);
 int					stack_size(t_stack *stack);
-int					has_duplicate(t_stack *a, int value);
 int					parse_flags(int argc, char **argv, t_ps *ps);
 t_stack				*stack_last(t_stack *stack);
 /*op*/
@@ -84,29 +85,45 @@ t_stack				*stack_before_last(t_stack *stack);
 void				rra(t_stack **stack_a);
 void				rrb(t_stack **stack_b);
 void				rrr(t_stack **stack_a, t_stack **stack_b);
+void				do_pa(t_ps *ps);
+void				do_pb(t_ps *ps);
+void				do_ra(t_ps *ps);
+void				do_rb(t_ps *ps);
+void				do_rr(t_ps *ps);
+void				do_rra(t_ps *ps);
+void				do_rrb(t_ps *ps);
+void				do_rrr(t_ps *ps);
+void				do_sa(t_ps *ps);
+void				do_sb(t_ps *ps);
+void				do_ss(t_ps *ps);
 
-void				sort_two(t_stack **stack_a);
-void				sort_three(t_stack **stack);
+void				sort_two(t_ps *ps);
+void				sort_three(t_ps *ps);
 void				print_stack(t_stack *stack);
 int					get_index(t_stack *stack, t_stack *target);
 t_stack				*get_min(t_stack *stack);
 t_stack				*get_max(t_stack *stack);
-void				bring_to_top(t_stack **stack, int i, int size);
-void				sort_simple(t_stack **stack_a, t_stack **stack_b);
+void				bring_to_top(t_ps *ps, int i, int size);
+void				sort_simple(t_ps *ps);
 void				print_bench(t_ps *ps, double disorder);
 void				print_ops(t_ops *ops, int fd);
 int					is_sorted(t_stack *stack);
 
 /*medium*/
-void    assign_sort_index(t_stack **stack_a);
-int	get_chunk_size(int size);
-void	process_nchunk(t_stack **stack_a, t_stack **stack_b, int start, int end);
-void    push_chunk(t_stack **stack_a, t_stack **stack_b, int start, int end);
-void    push_all_chunks(t_stack **stack_a, t_stack **stack_b);
-int    get_max_index(t_stack *stack);
-int get_index_position(t_stack *stack, int index);
-void	move_max_to_top(t_stack **stack_b, int position, int size);
-void    push_back_to_a(t_stack **stack_a, t_stack **stack_b);
-void    sort_medium(t_stack **stack_a, t_stack **stack_b);
+void				assign_sort_index(t_stack **stack_a);
+int					get_chunk_size(int size);
+void				process_nchunk(t_stack **stack_a, t_stack **stack_b,
+						int start, int end);
+void				push_chunk(t_stack **stack_a, t_stack **stack_b, int start,
+						int end);
+void				push_all_chunks(t_stack **stack_a, t_stack **stack_b);
+int					get_max_index(t_stack *stack);
+int					get_index_position(t_stack *stack, int index);
+void				move_max_to_top(t_stack **stack_b, int position, int size);
+void				push_back_to_a(t_stack **stack_a, t_stack **stack_b);
+void				sort_medium(t_stack **stack_a, t_stack **stack_b);
+
+#endif
+void				sort_complex(t_ps *ps);
 
 #endif

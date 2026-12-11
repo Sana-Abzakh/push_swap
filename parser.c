@@ -6,35 +6,18 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:19:28 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/04 20:19:30 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/11 20:19:10 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-// static int	get_strat(char *s)
-// {
-// 	if (ft_strcmp(s, "--adaptive") == 0)
-// 		return (STRATEGY_ADAPTIVE);
-// 	else if (ft_strcmp(s, "--simple") == 0)
-// 		return (STRATEGY_SIMPLE);
-// 	else if (ft_strcmp(s, "--medium") == 0)
-// 		return (STRATEGY_MEDIUM);
-// 	else if (ft_strcmp(s, "--complex") == 0)
-// 		return (STRATEGY_COMPLEX);
-// 	else if (ft_strcmp(s, "--bench") == 0)
-// 		return (0);
-// 	else
-// 		return (0);
-// 	return (1);
-// }
 
 int	parse_flags(int argc, char **argv, t_ps *ps)
 {
 	int	i;
 
 	i = 1;
-	while (i < argc && argv[i][0] == '-')
+	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		if (ft_strcmp(argv[i], "--bench") == 0)
 			ps->bench = 1;
@@ -90,21 +73,3 @@ int	parse_int(const char *s, int *out)
 	*out = (int)(sign * n);
 	return (1);
 }
-
-// int	main(int argc, char **argv)
-// {
-// 	int i;
-// 	int value;
-
-// 	i = 1;
-// 	if (argc < 2)
-// 		printf("no command line was passed\n");
-// 	while (i < argc)
-// 	{
-// 		if (parse_int(argv[i], &value))
-// 			printf("Parsed integer: %d\n", value);
-// 		else
-// 			printf("Invalid integer: %s\n", argv[i]);
-// 		i++;
-// 	}
-// }

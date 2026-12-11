@@ -32,6 +32,14 @@ void	sa(t_stack **stack_a)
 	temp->next = first;
 }
 
+void	do_sa(t_ps *ps)
+{
+	sa(&ps->a);
+	ft_putstr_fd("sa\n", 1);
+	ps->ops.sa++;
+	ps->ops.total++;
+}
+
 void	sb(t_stack **stack_b)
 {
 	t_stack *temp;
@@ -48,12 +56,27 @@ void	sb(t_stack **stack_b)
 	temp->next = first;
 }
 
+void	do_sb(t_ps *ps)
+{
+	sb(&ps->b);
+	ft_putstr_fd("sb\n", 1);
+	ps->ops.sb++;
+	ps->ops.total++;
+}
+
 void	ss(t_stack **stack_a, t_stack **stack_b)
 {
 	sa(stack_a);
 	sb(stack_b);
 }
 
+void	do_ss(t_ps *ps)
+{
+	ss(&ps->a, &ps->b);
+	ft_putstr_fd("ss\n", 1);
+	ps->ops.ss++;
+	ps->ops.total++;
+}
 // void    print_stack(t_stack *stack)
 // {
 //     t_stack *current;
