@@ -6,27 +6,27 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:53:19 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/03 16:46:32 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/08 22:16:00 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_two(t_stack **stack)
+void	sort_two(t_ps *ps)
 {
-	if ((*stack)->value > (*stack)->next->value)
-		sa(stack);
+	if (ps->a->value > ps->a->next->value)
+		do_sa(ps);
 }
 
-void	sort_three(t_stack **stack)
+void	sort_three(t_ps *ps)
 {
-	if ((*stack)->value > (*stack)->next->value)
-		sa(stack);
-	if ((*stack)->next->value > (*stack)->next->next->value)
+	if (ps->a->value > ps->a->next->value)
+		do_sa(ps);
+	if (ps->a->next->value > ps->a->next->next->value)
 	{
-		rra(stack);
-		if ((*stack)->value > (*stack)->next->value)
-			sa(stack);
+		do_rra(ps);
+		if (ps->a->value > ps->a->next->value)
+			do_sa(ps);
 	}
 }
 

@@ -2,9 +2,12 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
+/*                                                    +:+ +:+        
+	+:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+      
+	+#+        */
+/*                                                +#+#+#+#+#+  
+	+#+           */
 /*   Created: 2026/12/02 12:20:51 by taabdelh          #+#    #+#             */
 /*   Updated: 2026/12/02 12:26:16 by taabdelh         ###   ########.fr       */
 /*                                                                            */
@@ -12,9 +15,10 @@
 
 #include "push_swap.h"
 
+
 void	pa(t_stack **stack_b, t_stack **stack_a)
 {
-	t_stack	*temp;
+	t_stack *temp;
 
 	if (!stack_b || !stack_a || !*stack_b)
 		return ;
@@ -24,9 +28,17 @@ void	pa(t_stack **stack_b, t_stack **stack_a)
 	*stack_a = temp;
 }
 
+void	do_pa(t_ps *ps)
+{
+	pa(&ps->b, &ps->a);
+	ft_putstr_fd("pa\n", 1);
+	ps->ops.pa++;
+	ps->ops.total++;
+}
+/*this function is to write and count the operations*/
 void	pb(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*temp;
+	t_stack *temp;
 
 	if (!stack_a || !stack_b || !*stack_a)
 		return ;
@@ -36,8 +48,16 @@ void	pb(t_stack **stack_a, t_stack **stack_b)
 	*stack_b = temp;
 }
 
+void	do_pb(t_ps *ps)
+{
+	pb(&ps->a, &ps->b);
+	ft_putstr_fd("pb\n", 1);
+	ps->ops.pb++;
+	ps->ops.total++;
+}
+
 /*
-void    print_stack(t_stack *stack)
+void	print_stack(t_stack *stack)
 {
     t_stack *current;
 
@@ -50,7 +70,7 @@ void    print_stack(t_stack *stack)
     ft_printf("\n\n");
 }
 
-int main()
+int	main(void)
 {
     t_stack	*a = node_new(2);
 	a->next = node_new(1);

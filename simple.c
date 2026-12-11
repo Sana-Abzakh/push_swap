@@ -6,60 +6,22 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:18:44 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/04 18:41:00 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:41:54 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_simple(t_stack **stack_a, t_stack **stack_b)
+void	sort_simple(t_ps *ps)
 {
-	int		size;
-	int		index;
-	t_stack	*min;
+	int	size;
 
-	if (!stack_a || !*stack_a || !stack_b)
-		return ;
-	while (*stack_a)
+	while (ps->a)
 	{
-		size = stack_size(*stack_a);
-		min = get_min(*stack_a);
-		index = get_index(*stack_a, min);
-		bring_to_top(stack_a, index, size);
-		pb(stack_a, stack_b);
+		size = stack_size(ps->a);
+		bring_to_top(ps, get_index(ps->a, get_min(ps->a)), size);
+		do_pb(ps);
 	}
-	while (*stack_b)
-		pa(stack_b, stack_a);
+	while (ps->b)
+		do_pa(ps);
 }
-
-// void	print_stack(t_stack *stack)
-// {
-// 	t_stack	*current;
-
-// 	current = stack;
-// 	while (current != NULL)
-// 	{
-// 		ft_printf("%i\n", current->value);
-// 		current = current->next;
-// 	}
-// 	ft_printf("\n\n");
-// }
-
-// int	main(void)
-// {
-// 	t_stack	*a;
-// 	t_stack	*b;
-
-// 	a = node_new(2);
-// 	a->next = node_new(1);
-// 	a->next->next = node_new(3);
-// 	a->next->next->next = node_new(5);
-// 	a->next->next->next->next = node_new(4);
-// 	b = NULL;
-// 	print_stack(a);
-// 	print_stack(b);
-// 	sort_simple(&a, &b);
-// 	print_stack(a);
-// 	print_stack(b);
-// 	return (0);
-// }
