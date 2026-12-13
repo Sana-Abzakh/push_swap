@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:55:44 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/11 20:13:25 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/13 15:41:49 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,10 @@ void	assign_index(t_stack *stack)
 
 void	sort_complex(t_ps *ps)
 {
-	int	bit;
-	int	max_bits;
-	int	size;
-	int	i;
+	int bit;
+	int max_bits;
+	int size;
+	int i;
 
 	if (!ps || !ps->a)
 		return ;

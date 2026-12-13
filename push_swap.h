@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:17:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/11 23:15:58 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/13 15:29:22 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,13 @@ typedef struct s_ps
 	int				picked;
 }					t_ps;
 
+// typedef struct s_cost
+// {
+// 	int				cost_a;
+// 	int				cost_b;
+// 	int				total;
+// }					t_cost;
+
 double				disorder(t_stack *a);
 int					parse_int(const char *s, int *out);
 int					process_argv(int argc, char **argv, t_stack **a);
@@ -73,18 +80,8 @@ int					stack_size(t_stack *stack);
 int					parse_flags(int argc, char **argv, t_ps *ps);
 t_stack				*stack_last(t_stack *stack);
 /*op*/
-void				sa(t_stack **stack_a);
-void				sb(t_stack **stack_b);
-void				ss(t_stack **stack_a, t_stack **stack_b);
-void				pa(t_stack **stack_b, t_stack **stack_a);
-void				pb(t_stack **stack_a, t_stack **stack_b);
-void				ra(t_stack **stack_a);
-void				rb(t_stack **stack_b);
-void				rr(t_stack **stack_a, t_stack **stack_b);
+
 t_stack				*stack_before_last(t_stack *stack);
-void				rra(t_stack **stack_a);
-void				rrb(t_stack **stack_b);
-void				rrr(t_stack **stack_a, t_stack **stack_b);
 void				do_pa(t_ps *ps);
 void				do_pb(t_ps *ps);
 void				do_ra(t_ps *ps);
@@ -109,22 +106,10 @@ void				print_bench(t_ps *ps, double disorder);
 void				print_ops(t_ops *ops, int fd);
 int					is_sorted(t_stack *stack);
 
+void				assign_index(t_stack *stack);
 void				sort_complex(t_ps *ps);
 
-#endif
-/*medium*/
-void				assign_sort_index(t_stack **stack_a);
-int					get_chunk_size(int size);
-void				process_nchunk(t_stack **stack_a, t_stack **stack_b,
-						int start, int end);
-void				push_chunk(t_stack **stack_a, t_stack **stack_b, int start,
-						int end);
-void				push_all_chunks(t_stack **stack_a, t_stack **stack_b);
-int					get_max_index(t_stack *stack);
-int					get_index_position(t_stack *stack, int index);
-void				move_max_to_top(t_stack **stack_b, int position, int size);
-void				push_back_to_a(t_stack **stack_a, t_stack **stack_b);
-void				sort_medium(t_stack **stack_a, t_stack **stack_b);
-void				sort_complex(t_ps *ps);
+void				sort_medium(t_ps *ps);
+void				push_back_to_a(t_ps *ps);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:16:21 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/11 20:16:25 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/12 15:10:04 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static void	dispatch(t_ps *ps, int size)
 	else if (size == 3)
 		sort_three(ps);
 	else if (ps->picked == STRATEGY_MEDIUM)
-		sort_simple(ps); //to be changed later
+		sort_medium(ps); //to be changed later
 	else if (ps->picked == STRATEGY_COMPLEX)
 		sort_complex(ps);
 	else
