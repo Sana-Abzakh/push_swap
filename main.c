@@ -30,7 +30,7 @@ static void	dispatch(t_ps *ps, int size)
 	else if (size == 3)
 		sort_three(ps);
 	else if (ps->picked == STRATEGY_MEDIUM)
-		sort_medium(ps); //to be changed later
+		sort_medium(ps);
 	else if (ps->picked == STRATEGY_COMPLEX)
 		sort_complex(ps);
 	else

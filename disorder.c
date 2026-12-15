@@ -10,15 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
 
 double	disorder(t_stack *a)
 {
-	t_stack *node;
-	size_t mis;
-	size_t pairs;
-	size_t ssize;
+	t_stack	*node;
+	size_t	mis;
+	size_t	pairs;
+	size_t	ssize;
 
 	ssize = stack_size(a);
 	if (ssize < 2)
