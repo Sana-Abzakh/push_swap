@@ -60,10 +60,33 @@ static void	move_max_to_top(t_ps *ps, int position, int size)
 	}
 }
 
+static void	push_two_or_one(t_ps *ps, int max, int size)
+{
+	int	pos_max;
+	int	pos_second;
+
+	pos_max = get_index_position(ps->b, max);
+	pos_second = get_index_position(ps->b, max - 1);
+	if (max > 0 && pos_second != -1 && ((pos_max <= size / 2
+				&& pos_second < pos_max) || (pos_max > size / 2
+				&& pos_second > pos_max)))
+	{
+		move_max_to_top(ps, pos_second, size);
+		do_pa(ps);
+		size = stack_size(ps->b);
+		pos_max = get_index_position(ps->b, max);
+		move_max_to_top(ps, pos_max, size);
+		do_pa(ps);
+		do_sa(ps);
+		return ;
+	}
+	move_max_to_top(ps, pos_max, size);
+	do_pa(ps);
+}
+
 void	push_back_to_a(t_ps *ps)
 {
 	int max;
-	int position;
 	int size;
 
 	if (!ps || !ps->b)
@@ -72,8 +95,6 @@ void	push_back_to_a(t_ps *ps)
 	{
 		size = stack_size(ps->b);
 		max = get_max_index(ps->b);
-		position = get_index_position(ps->b, max);
-		move_max_to_top(ps, position, size);
-		do_pa(ps);
+		push_two_or_one(ps, max, size);
 	}
 }

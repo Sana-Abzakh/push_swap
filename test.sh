@@ -1,4 +1,3 @@
-cat > test.sh << 'EOF'
 #!/bin/bash
 # usage: ./test.sh <runs> <how many numbers> [strategy flag]
 # example: ./test.sh 100 100 --medium
@@ -22,5 +21,3 @@ if [ -z "$FLAG" ]; then
         ./push_swap --bench $a 2>&1 >/dev/null | grep strategy
     done | sort | uniq -c
 fi
-EOF
-chmod +x test.sh
