@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mhelpers.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:02:31 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/15 16:06:10 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	get_max_index(t_stack *stack)
@@ -86,15 +98,15 @@ static void	push_two_or_one(t_ps *ps, int max, int size)
 
 void	push_back_to_a(t_ps *ps)
 {
-	int max;
-	int size;
+	int	max;
+	int	size;
 
 	if (!ps || !ps->b)
 		return ;
 	while (ps->b)
 	{
-		size = stack_size(ps->b);
-		max = get_max_index(ps->b);
-		push_two_or_one(ps, max, size);
+		size = stack_size (ps->b);
+		max = get_max_index (ps->b);
+		push_two_or_one (ps, max, size);
 	}
 }

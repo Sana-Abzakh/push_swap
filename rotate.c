@@ -2,23 +2,19 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+        
-	+:+     */
-/*   By: sabzakh <marvin@42.fr>                     +#+  +:+      
-	+#+        */
-/*                                                +#+#+#+#+#+  
-	+#+           */
-/*   Created: 2026/12/13 15:27:11 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/13 15:27:11 by sabzakh          ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:11:05 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/15 16:11:14 by taabdelh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
 static void	rotate_one(t_stack **stack)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	if (!stack || !*stack || !(*stack)->next)
 		return ;

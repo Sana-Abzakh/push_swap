@@ -2,23 +2,19 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+        
-	+:+     */
-/*   By: taabdelh <marvin@42.fr>                    +#+  +:+      
-	+#+        */
-/*                                                +#+#+#+#+#+  
-	+#+           */
-/*   Created: 2026/12/02 12:20:51 by taabdelh          #+#    #+#             */
-/*   Updated: 2026/12/02 12:26:16 by taabdelh         ###   ########.fr       */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:14:10 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/15 16:14:37 by taabdelh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
 static void	push_top(t_stack **src, t_stack **dst)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	if (!src || !dst || !*src)
 		return ;

@@ -1,6 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:11:37 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/15 16:12:16 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 t_stack	*stack_before_last(t_stack *stack)
 {
@@ -13,7 +23,7 @@ t_stack	*stack_before_last(t_stack *stack)
 
 static void	rev_rotate_one(t_stack **stack)
 {
-	t_stack *temp;
+	t_stack	*temp;
 
 	if (!stack || !*stack || !(*stack)->next)
 		return ;

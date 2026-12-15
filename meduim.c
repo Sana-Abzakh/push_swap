@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   meduim.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:02:19 by taabdelh          #+#    #+#             */
+/*   Updated: 2026/12/15 16:05:18 by taabdelh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	get_chunk_size(int size)
@@ -20,7 +32,7 @@ static void	process_nchunk(t_ps *ps, int start, int end)
 	mid = (start + end) / 2;
 	do_pb(ps);
 	if (ps->b && ps->b->index < mid)
-    	do_rb(ps);
+		do_rb (ps);
 }
 
 static void	push_chunk(t_ps *ps, int start, int end)
