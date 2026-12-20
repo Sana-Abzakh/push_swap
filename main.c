@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:16:21 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/12 15:10:04 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/20 17:46:43 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ static void	dispatch(t_ps *ps, int size)
 		sort_two(ps);
 	else if (size == 3)
 		sort_three(ps);
+	else if (size == 5 || size == 4)
+		sort_simple(ps);
 	else if (ps->picked == STRATEGY_MEDIUM)
 		sort_medium(ps);
 	else if (ps->picked == STRATEGY_COMPLEX)
@@ -76,3 +78,16 @@ int	main(int argc, char **argv)
 	free_stack(&ps.b);
 	return (0);
 }
+/*
+void	print_stack_fd(t_stack *stack, int fd)
+{
+	while (stack)
+	{
+		ft_putnbr_fd(stack->value, fd);
+		if (stack->next)
+			ft_putstr_fd("\n", fd);
+		stack = stack->next;
+	}
+	ft_putchar_fd('\n', fd);
+}
+*/

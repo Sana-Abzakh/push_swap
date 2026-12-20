@@ -3,24 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:17:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/13 15:29:22 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/20 17:45:10 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "ft_printf/ft_printf.h"
 # include "libft/libft.h"
-# include <fcntl.h>
 # include <limits.h>
-# include <stddef.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <unistd.h>
 
 # define STRATEGY_NONE -1
 # define STRATEGY_ADAPTIVE 0
@@ -58,16 +52,8 @@ typedef struct s_ps
 	t_ops			ops;
 	int				strat;
 	int				bench;
-	int				size;
 	int				picked;
 }					t_ps;
-
-// typedef struct s_cost
-// {
-// 	int				cost_a;
-// 	int				cost_b;
-// 	int				total;
-// }					t_cost;
 
 double				disorder(t_stack *a);
 int					parse_int(const char *s, int *out);
@@ -79,6 +65,7 @@ int					has_duplicate(t_stack *a, int value);
 int					stack_size(t_stack *stack);
 int					parse_flags(int argc, char **argv, t_ps *ps);
 t_stack				*stack_last(t_stack *stack);
+int					push_swap(t_ps *ps);
 /*op*/
 
 t_stack				*stack_before_last(t_stack *stack);
@@ -96,7 +83,6 @@ void				do_ss(t_ps *ps);
 
 void				sort_two(t_ps *ps);
 void				sort_three(t_ps *ps);
-void				print_stack(t_stack *stack);
 int					get_index(t_stack *stack, t_stack *target);
 t_stack				*get_min(t_stack *stack);
 t_stack				*get_max(t_stack *stack);
@@ -111,5 +97,6 @@ void				sort_complex(t_ps *ps);
 
 void				sort_medium(t_ps *ps);
 void				push_back_to_a(t_ps *ps);
+//void				print_stack_fd(t_stack *stack, int fd);
 
 #endif

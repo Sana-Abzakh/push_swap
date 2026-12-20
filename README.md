@@ -15,8 +15,8 @@ has four strategies and an **adaptive** mode that picks one from the
 | Strategy | Flag | Complexity | Status |
 |---|---|---|---|
 | Simple (selection sort) | `--simple` | O(n²) | done |
-| Medium (chunk based) | `--medium` | O(n√n) | not written yet, falls back to simple |
-| Complex (LSD radix sort on ranks) | `--complex` | O(n log n) | done, to be optimized |
+| Medium (chunk based) | `--medium` | O(n√n) | done |
+| Complex (LSD radix sort on ranks) | `--complex` | O(n log n) |done|
 | Adaptive (default) | `--adaptive` | depends | done |
 
 ## Operations
@@ -97,9 +97,8 @@ parser.c             parse_flags, parse_int
 parse_argv.c         process_argv, has_duplicate, error exit
 create_stack.c       node_new, stack_add_back, stack_last, stack_size, free_stack
 disorder.c           disorder
-swap.c push.c        raw operations (move nodes only)
+swap.c push.c         operations (move nodes + print the operation + update the counters)
 rotate.c reverse_rotate.c
-(do_* wrappers)      print the operation + update the counters
 sort_helpers.c       sort_two, sort_three, get_min, get_max
 sort_helpers2.c      bring_to_top, get_index, is_sorted
 simple.c             sort_simple
@@ -122,18 +121,10 @@ typedef struct s_ps
     int      strat; /* what the user asked for                */
     int      picked;/* what actually runs (never adaptive)    */
     int      bench; /* 1 with --bench                         */
-    int      size;  /* unused for now                         */
+                            
 }   t_ps;
 ```
 
-### Layers
-
-```
-main.c        decides WHAT to run (select_strategy, dispatch)
-algorithms    simple.c, complex.c, medium.c, sort_helpers.c   (use ONLY do_*)
-do_* wrappers print the operation and count it
-raw ops       swap.c push.c rotate.c reverse_rotate.c         (move nodes only)
-```
 ### program flow 
 ```
 argv ──► parse_flags ──► process_argv ──► push_swap ──► print_bench (stderr)
@@ -152,24 +143,28 @@ argv ──► parse_flags ──► process_argv ──► push_swap ──► 
 ```
 
 
-**Rule:** algorithms never call `sa`, `pb`, `ra`... directly. They always call
-`do_sa`, `do_pb`, `do_ra`... Otherwise the operation is neither printed nor
-counted.
 
-`pa` and `pb` argument order: `pa(&b, &a)` moves from b to a,
-`pb(&a, &b)` moves from a to b.
 
 ## Algorithms
 
-- **Simple:** repeatedly rotate the smallest element of a to the top
-  (shorter direction), `pb` it, then `pa` everything back.
-  About n²/8 rotations plus 2n pushes.
-- **Complex:** gives every element a rank (`assign_index`), then runs an LSD
-  radix sort on the bits of the rank: for each bit, `pb` the elements whose
-  bit is 0, `ra` the others, then `pa` everything back.
-- **Medium:** planned chunk sort (push by √n sized ranges to b, bring back the
-  largest first). Until it exists, `dispatch` falls back to `sort_simple`.
+- **Simple:** Sorts small stacks in `push_swap` using a selection-sort style approach (`sort_simple`) by repeatedly extracting the smallest value from stack `A`.
+In each loop iteration, it checks the current size of stack `A` and finds the position of its minimum element (`get_min` and `get_index`).
+`bring_to_top` rotates stack `A` using the shortest direction (`ra` or `rra`) so the minimum value sits at the top.
+`do_pb` pushes that minimum element onto stack `B`, shrinking stack `A` until empty and leaving elements in `B` in descending order.
+Finally, a second loop pushes everything back onto stack `A` (`do_pa`) so the smallest elements emerge on top in sorted ascending order.
 
+
+- **Complex:** Sorts large stacks in `push_swap` using binary radix sort (`sort_complex`) after mapping each node's value to its sorted rank (`0` to `size - 1`) via `assign_index`.
+`get_max_bits` computes the number of bit passes required to represent the largest index (`size - 1`).
+In each bit pass from least to most significant bit, `sort_complex` inspects every element in stack `A`.
+Nodes with a `1` at the current bit stay in stack `A` via `ra`, while nodes with a `0` are pushed to stack `B` via `pb`.
+At the end of each pass, all elements in stack `B` are pushed back onto stack `A` (`pa`), preserving relative order for the next bit.
+
+
+- **Medium:** Sorts medium-sized stacks using a chunk-based algorithm (`sort_medium`) after normalizing elements into sorted indices (`0` to `size - 1`). `get_chunk_size` calculates the chunk size using `floor(sqrt(size))`.
+`push_all_chunks` and `push_chunk` divide elements into index ranges, pushing matching elements from stack A to B using `pb` while rotating unmatched elements with `ra`.
+`process_nchunk` rotates stack B (`rb`) for elements below the chunk midpoint to improve their positioning.
+ Finally, `push_back_to_a` repeatedly moves the maximum index to the top of stack B using the shortest rotation (`rb` or `rrb`) and pushes it back to stack A (`pa`) in ascending order.
 ## Performance
 
 Targets from the subject:
@@ -179,19 +174,6 @@ Targets from the subject:
 | 100 | < 2000 | < 1500 | < 700 |
 | 500 | < 12000 | < 8000 | < 5500 |
 
-Measured (50 random runs, checker OK every time):
-
-| Algorithm | Numbers | Result |
-|---|---|---|
-| Simple | 100 | min 1255, avg 1462, max 1671 |
-| Simple | 500 | min 30752, avg 32410, max 34903 |
-| Complex (radix) | 100 | avg about 1227, max 1656 |
-
-Selection sort cannot reach the 500 targets because it grows as n². Random
-input is about 50% disorder, so the adaptive mode uses the complex
-strategy. Next step toward "excellent": cost based insertion (push all but
-three to b, sort three, insert each element at its cheapest position,
-combining `rr` and `rrr`).
 
 ## Testing
 
@@ -204,27 +186,21 @@ ARG="4 67 3 87 23"
 # subject style check with 500 numbers
 shuf -i 0-9999 -n 500 > args.txt ; ./push_swap $(cat args.txt) | wc -l
 
-# 50 random runs of 100 numbers: KO count, min, average, max
-for _ in {1..50}; do a=$(shuf -i 0-9999 -n 100); out=$(./push_swap $a); \
-n=$(printf '%s\n' "$out" | wc -l); r=$(printf '%s\n' "$out" | ./checker_linux $a); \
-echo "$r $n"; done | awk '{s+=$2; if(NR==1||$2<min)min=$2; if(NR==1||$2>max)max=$2; \
-if($1!="OK")ko++} END {print "KO:",ko+0,"Min:",min,"Avg:",s/NR,"Max:",max}'
+# 100 numbers: checker and bench
+shuf -i 1-500 -n 100 > args.txt ; ./push_swap --bench $(cat args.txt) | 2> bench.txt | ./checker_linux $(cat args.txt)
 
-# error cases
-./push_swap 1 2 2 ; ./push_swap 1 a 3 ; ./push_swap -5 3 -1
+# test --simple and complex for the same 50 numbers
+shuf -i 1-200 -n 50 > args.txt
+
+./push_swap --bench --simple $(cat args.txt) 2> bench_simple.txt | ./checker_linux $(cat args.txt)
+cat bench_simple.txt
+
+./push_swap --bench --complex $(cat args.txt) 2> bench_complex.txt | ./checker_linux $(cat args.txt)
+cat bench_complex.txt
+
 ```
 
-## Contributing notes
 
-- Keep the Norm: at most 25 lines per function, 5 functions per file, no
-  comments inside functions, aligned struct members.
-- Every new `.c` file must be added to `SRCS` in the Makefile, once.
-- Only one file may define `main`. Keep old experiments out of the folder.
-- Remove commented-out code, test mains, `print_stack` and `<stdio.h>`
-  before evaluation.
-- Known limits: `sort_three` assumes exactly 3 nodes, `get_min` and `get_max`
-  crash on an empty stack, and `stack_add_back(a, node_new(v))` does not check
-  for a failed `malloc`.
 
 ## Resources
 

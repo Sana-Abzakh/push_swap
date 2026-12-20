@@ -6,7 +6,7 @@
 /*   By: taabdelh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:02:19 by taabdelh          #+#    #+#             */
-/*   Updated: 2026/12/15 16:05:18 by taabdelh         ###   ########.fr       */
+/*   Updated: 2026/12/20 21:26:53 by taabdelh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	get_chunk_size(int size)
 	while (chunk_size <= size / chunk_size)
 		chunk_size++;
 	chunk_size--;
-	return ((chunk_size * 5) / 2);
+	return (chunk_size);
 }
 
 static void	process_nchunk(t_ps *ps, int start, int end)
@@ -31,7 +31,7 @@ static void	process_nchunk(t_ps *ps, int start, int end)
 
 	mid = (start + end) / 2;
 	do_pb(ps);
-	if (ps->b && ps->b->index < mid)
+	if (ps->b && ps->b->index <= mid)
 		do_rb (ps);
 }
 

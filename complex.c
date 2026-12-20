@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:55:44 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/13 15:41:49 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/20 15:32:02 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,17 +44,12 @@ void	assign_index(t_stack *stack)
 	}
 }
 
-void	sort_complex(t_ps *ps)
+static void	radix_sort(t_ps *ps, int size)
 {
 	int	bit;
 	int	max_bits;
-	int	size;
 	int	i;
 
-	if (!ps || !ps->a)
-		return ;
-	assign_index(ps->a);
-	size = stack_size(ps->a);
 	max_bits = get_max_bits(size);
 	bit = -1;
 	while (++bit < max_bits)
@@ -70,4 +65,20 @@ void	sort_complex(t_ps *ps)
 		while (ps->b)
 			do_pa(ps);
 	}
+}
+
+void	sort_complex(t_ps *ps)
+{
+	int	size;
+
+	if (!ps || !ps->a)
+		return ;
+	size = stack_size(ps->a);
+	if (size <= 100)
+	{
+		sort_medium(ps);
+		return ;
+	}
+	assign_index(ps->a);
+	radix_sort(ps, size);
 }
