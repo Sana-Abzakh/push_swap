@@ -1,7 +1,5 @@
-# push_swap
-
 *This project has been created as part of the 42 curriculum by sabzakh and taabdelh.*
-
+# push_swap
 ## Description
 
 `push_swap` sorts a list of integers using two stacks (`a` and `b`) and a
@@ -161,10 +159,12 @@ Nodes with a `1` at the current bit stay in stack `A` via `ra`, while nodes with
 At the end of each pass, all elements in stack `B` are pushed back onto stack `A` (`pa`), preserving relative order for the next bit.
 
 
-- **Medium:** Sorts medium-sized stacks using a chunk-based algorithm (`sort_medium`) after normalizing elements into sorted indices (`0` to `size - 1`). `get_chunk_size` calculates the chunk size using `floor(sqrt(size))`.
-`push_all_chunks` and `push_chunk` divide elements into index ranges, pushing matching elements from stack A to B using `pb` while rotating unmatched elements with `ra`.
-`process_nchunk` rotates stack B (`rb`) for elements below the chunk midpoint to improve their positioning.
- Finally, `push_back_to_a` repeatedly moves the maximum index to the top of stack B using the shortest rotation (`rb` or `rrb`) and pushes it back to stack A (`pa`) in ascending order.
+- **Medium:** Sorts medium-sized stacks in `push_swap` using a chunk-based algorithm (`sort_medium`) after normalizing elements into sorted indices (`0` to `size - 1`).
+`get_chunk_size` calculates a dynamic chunk window scaled from `floor(sqrt(size)) * 2.5` to group values into balanced ranges.
+`push_all_chunks` and `push_chunk` scan stack `A`, rotating (`ra`) unmatched elements and pushing (`pb`) values within the active `[start, end]` index range into stack `B`.
+
+`process_nchunk` rotates stack `B` (`rb`) for items below the chunk midpoint to pre-sort smaller values toward the bottom and reduce later moves.
+Finally, `push_back_to_a` extracts elements from stack `B` back onto stack `A` in ascending sorted order.
 ## Performance
 
 Targets from the subject:

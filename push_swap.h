@@ -6,7 +6,7 @@
 /*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:17:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/20 17:45:10 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/21 12:53:11 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ int					has_duplicate(t_stack *a, int value);
 int					stack_size(t_stack *stack);
 int					parse_flags(int argc, char **argv, t_ps *ps);
 t_stack				*stack_last(t_stack *stack);
-int					push_swap(t_ps *ps);
 /*op*/
 
 t_stack				*stack_before_last(t_stack *stack);
@@ -97,6 +96,5 @@ void				sort_complex(t_ps *ps);
 
 void				sort_medium(t_ps *ps);
 void				push_back_to_a(t_ps *ps);
-//void				print_stack_fd(t_stack *stack, int fd);
 
 #endif

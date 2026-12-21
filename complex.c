@@ -44,12 +44,17 @@ void	assign_index(t_stack *stack)
 	}
 }
 
-static void	radix_sort(t_ps *ps, int size)
+void	sort_complex(t_ps *ps)
 {
 	int	bit;
 	int	max_bits;
+	int	size;
 	int	i;
 
+	if (!ps || !ps->a)
+		return ;
+	assign_index(ps->a);
+	size = stack_size(ps->a);
 	max_bits = get_max_bits(size);
 	bit = -1;
 	while (++bit < max_bits)
@@ -65,20 +70,4 @@ static void	radix_sort(t_ps *ps, int size)
 		while (ps->b)
 			do_pa(ps);
 	}
-}
-
-void	sort_complex(t_ps *ps)
-{
-	int	size;
-
-	if (!ps || !ps->a)
-		return ;
-	size = stack_size(ps->a);
-	if (size <= 100)
-	{
-		sort_medium(ps);
-		return ;
-	}
-	assign_index(ps->a);
-	radix_sort(ps, size);
 }

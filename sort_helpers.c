@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_helpers2.c                                    :+:      :+:    :+:   */
+/*   sort_helpers.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/15 16:42:49 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/20 16:01:50 by sabzakh          ###   ########.fr       */
+/*   Created: 2026/12/02 19:53:19 by sabzakh           #+#    #+#             */
+/*   Updated: 2026/12/08 22:16:00 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,3 +61,14 @@ t_stack	*get_max(t_stack *stack)
 	}
 	return (max);
 }
+
+// int	main(void)
+// {
+// 	t_stack *a = node_new(1);
+// 	a->next = node_new(2);
+// 	a->next->next = node_new(3);
+
+// 	printf("%d\n", get_max(a)->value);
+
+// 	return (0);
+// }
