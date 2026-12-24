@@ -12,37 +12,66 @@
 
 #include "push_swap.h"
 
-static void	sort_small(t_ps *ps)
+static int	find_min_pos(t_stack *a)
+{
+	t_stack	*cur;
+	int		min_index;
+	int		min_pos;
+	int		pos;
+
+	cur = a;
+	min_index = cur->index;
+	min_pos = 0;
+	pos = 0;
+	while (cur)
+	{
+		if (cur->index < min_index)
+		{
+			min_index = cur->index;
+			min_pos = pos;
+		}
+		cur = cur->next;
+		pos++;
+	}
+	return (min_pos);
+}
+
+void	bring_to_top(t_ps *ps, int pos)
 {
 	int	size;
 
-	while (ps->a)
+	size = stack_size(ps->a);
+	if (pos <= size / 2)
 	{
-		size = stack_size(ps->a);
-		bring_to_top(ps, get_index(ps->a, get_min(ps->a)), size);
+		while (pos-- > 0)
+			do_ra(ps);
+	}
+	else
+	{
+		while (pos++ < size)
+			do_rra(ps);
+	}
+}
+
+void	sort_simple_select(t_ps *ps)
+{
+	int	min_pos;
+
+	while (stack_size(ps->a) > 3)
+	{
+		min_pos = find_min_pos(ps->a);
+		bring_to_top(ps, min_pos);
 		do_pb(ps);
 	}
+	sort_three(ps);
 	while (ps->b)
 		do_pa(ps);
 }
 
 void	sort_simple(t_ps *ps)
 {
-	int	size;
-
-	if (stack_size(ps->a) <= 5)
-	{
-		sort_small(ps);
+	if (!ps || !ps->a || stack_size(ps->a) <= 1)
 		return ;
-	}
-	while (ps->a)
-	{
-		size = stack_size(ps->a);
-		bring_to_top(ps, get_index(ps->a, get_min(ps->a)), size);
-		do_ra(ps);
-		do_rra(ps);
-		do_pb(ps);
-	}
-	while (ps->b)
-		do_pa(ps);
+	assign_index(ps->a);
+	sort_simple_select(ps);
 }

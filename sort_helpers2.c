@@ -12,26 +12,6 @@
 
 #include "push_swap.h"
 
-void	bring_to_top(t_ps *ps, int i, int size)
-{
-	if (i <= size / 2)
-	{
-		while (i > 0)
-		{
-			do_ra(ps);
-			i--;
-		}
-	}
-	else
-	{
-		while (i < size)
-		{
-			do_rra(ps);
-			i++;
-		}
-	}
-}
-
 int	get_index(t_stack *stack, t_stack *target)
 {
 	int	index;

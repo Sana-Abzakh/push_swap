@@ -85,7 +85,7 @@ void				sort_three(t_ps *ps);
 int					get_index(t_stack *stack, t_stack *target);
 t_stack				*get_min(t_stack *stack);
 t_stack				*get_max(t_stack *stack);
-void				bring_to_top(t_ps *ps, int i, int size);
+void				bring_to_top(t_ps *ps, int pos);
 void				sort_simple(t_ps *ps);
 void				print_bench(t_ps *ps, double disorder);
 void				print_ops(t_ops *ops, int fd);
