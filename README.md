@@ -1,21 +1,23 @@
 *This project has been created as part of the 42 curriculum by sabzakh and taabdelh.*
+
 # push_swap
+
 ## Description
 
 `push_swap` sorts a list of integers using two stacks (`a` and `b`) and a
-limited set of operations. The program prints the shortest sequence of
-operations it can find, one per line, on `stdout`.
+limited set of operations. It prints the operations it performs on `stdout`,
+one per line.
 
-The goal is to sort with as few operations as possible. This implementation
-has four strategies and an **adaptive** mode that picks one from the
-*disorder* of the input.
+The goal is to sort with as few operations as possible. There are three
+algorithms and an **adaptive** mode that picks one from the *disorder* of the
+input.
 
-| Strategy | Flag | Complexity | Status |
-|---|---|---|---|
-| Simple (selection sort) | `--simple` | O(n²) | done |
-| Medium (chunk based) | `--medium` | O(n√n) | done |
-| Complex (LSD radix sort on ranks) | `--complex` | O(n log n) |done|
-| Adaptive (default) | `--adaptive` | depends | done |
+| Strategy | Flag | Operations |
+|---|---|---|
+| Simple (selection sort) | `--simple` | O(n²) |
+| Medium (chunk based) | `--medium` | O(n√n) |
+| Complex (stack quicksort) | `--complex` | O(n log n) |
+| Adaptive (default) | `--adaptive` | depends on disorder |
 
 ## Operations
 
@@ -32,10 +34,10 @@ has four strategies and an **adaptive** mode that picks one from the
 ### Build
 
 ```bash
-make        # builds libft, ft_printf and the push_swap executable
-make re     # full rebuild
-make clean  # remove object files
-make fclean # remove object files and executables
+make         # builds libft and the push_swap executable
+make re      # full rebuild
+make clean   # removes object files
+make fclean  # removes object files, libft.a and push_swap
 ```
 
 ### Usage
@@ -44,7 +46,7 @@ make fclean # remove object files and executables
 ./push_swap [--bench] [--simple|--medium|--complex|--adaptive] <numbers...>
 ```
 
-Numbers can be separate arguments or a single quoted string:
+Numbers can be separate arguments or a quoted string:
 
 ```bash
 ./push_swap 4 67 3 87 23
@@ -54,37 +56,79 @@ Numbers can be separate arguments or a single quoted string:
 
 Rules:
 
-- Only integers within the `int` range. Duplicates are an error.
-- On any error the program prints `Error` on `stderr` and exits with 1.
-- Already sorted input prints nothing.
-- Flags go before the numbers. No strategy flag means adaptive.
-
-### Adaptive mode
-
-The *disorder* is the number of inverted pairs divided by all pairs
-(`n(n-1)/2`): 0% sorted, 100% reversed.
-
-```
-disorder:  0%          20%           50%            100%
-           ├── SIMPLE ──┼── MEDIUM ───┼──── COMPLEX ───┤
-```
-
-Stacks of size 2 and 3 always use dedicated small functions.
+- Only integers within the `int` range are accepted. Duplicates are an error.
+- On invalid input the program prints `Error` on `stderr` and exits with 1.
+- Already sorted input prints no operations.
+- Flags go before the numbers. Without a strategy flag, adaptive is used.
 
 ### Benchmark mode
 
-`--bench` prints a report on `stderr` after sorting, so it never mixes with
-the operations on `stdout`:
+`--bench` prints a report on `stderr`, so it never mixes with the operations
+on `stdout`. It shows the disorder, the strategy and its complexity, the total
+number of operations and the count of each one.
 
-```
-[bench] disorder: 57.54%
-[bench] strategy: Adaptive / O(n log n)
-[bench] total_ops: 1234
-[bench] sa: 0 sb: 0 ss: 0 pa: 100 pb: 100
-[bench] ra: 400 rb: 300 rr: 0 rra: 200 rrb: 134 rrr: 0
-```
+## Algorithms
 
-(Example only. Check the exact layout against the subject.)
+Every algorithm first replaces values by their rank (`0` to `n - 1`) with
+`assign_index`, so negative numbers and large gaps make no difference. Stacks
+of size 2 and 3 use `sort_two` and `sort_three`, and sizes 4 and 5 use the
+simple algorithm, whatever the flag.
+
+### Simple: selection sort, O(n²)
+
+While more than 3 elements remain in `a`, the smallest one is brought to the
+top by the shortest direction (`ra` or `rra`) and pushed to `b`. The last 3
+are sorted with `sort_three`, then everything is pushed back with `pa`.
+
+It is short and cheap on small or nearly sorted stacks, but each extraction
+can cost up to about `n / 2` rotations.
+
+### Medium: chunks, O(n√n)
+
+Ranks are split into chunks of size `floor(sqrt(n)) * 5 / 2`. For each chunk,
+`a` is rotated and matching elements are pushed to `b`. Those in the lower
+half of the chunk are rotated to the bottom of `b`, which keeps large values
+near the ends.
+
+`push_back_to_a` then repeatedly brings the largest element of `b` to the top
+and pushes it to `a`. If the second largest comes first on the way, it is
+pushed too and the pair is fixed with `sa`.
+
+About `√n` chunks, each costing about `n` operations, gives O(n√n).
+
+### Complex: quicksort on two stacks, O(n log n)
+
+The segment being sorted holds consecutive ranks, so the pivot is always its
+exact median. `quick_a` pushes the smaller half to `b`, restores the order of
+`a` with reverse rotations when needed, then recurses on both halves.
+`quick_b` does the mirror operation and returns elements to `a`.
+
+Each recursion level costs O(n) operations and halving gives `log n` levels,
+so the worst case stays O(n log n). There is no bad-pivot case.
+
+### Adaptive mode
+
+The *disorder* is the number of inverted pairs divided by the total number of
+pairs, `n(n - 1) / 2`: 0% is sorted and 100% is reversed.
+
+| Disorder | Strategy |
+|---|---|
+| below 20% | Simple |
+| 20% to below 50% | Medium |
+| 50% and above | Complex |
+
+Low disorder often means few elements have to travel far, which keeps
+selection sort cheap on nearly sorted input. Known limit: on large inputs with
+disorder around 6% to 15% but many elements out of place, Simple uses far more
+operations than Medium.
+
+## Performance
+Targets from the subject:
+
+| Numbers | Pass | Good | Excellent |
+|---|---|---|---|
+| 100 | < 2000 | < 1500 | < 700 |
+| 500 | < 12000 | < 8000 | < 5500 |
 
 ## Project structure
 
@@ -93,117 +137,61 @@ push_swap.h          types (t_stack, t_ops, t_ps), constants, prototypes
 main.c               main, push_swap, select_strategy, dispatch
 parser.c             parse_flags, parse_int
 parse_argv.c         process_argv, has_duplicate, error exit
-create_stack.c       node_new, stack_add_back, stack_last, stack_size, free_stack
+create_stack.c       node and list helpers
 disorder.c           disorder
-swap.c push.c         operations (move nodes + print the operation + update the counters)
-rotate.c reverse_rotate.c
-sort_helpers.c       sort_two, sort_three, get_min, get_max
-sort_helpers2.c      bring_to_top, get_index, is_sorted
-simple.c             sort_simple
-complex.c            assign_index, sort_complex (radix)
-medium.c             sort_medium (in progress)
-bench.c              print_bench and its helpers
+swap.c push.c        swap and push operations
+rotate.c             rotate operations
+reverse_rotate.c     reverse rotate operations
+sort_helpers.c       sort_two, sort_three, is_sorted, assign_index
+simple.c             sort_simple, bring_to_top
+meduim.c             sort_medium
+mhelpers.c           push_back_to_a
+complex.c            sort_complex
+bench.c              print_bench
 bench_helpers.c      print_ops
+libft/               our C library
 ```
 
 ### Data structures
 
-```c
-typedef struct s_stack { int value; int index; struct s_stack *next; } t_stack;
-typedef struct s_ops   { int sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr, total; } t_ops;
-typedef struct s_ps
-{
-    t_stack *a;     /* head of stack a                        */
-    t_stack *b;     /* head of stack b                        */
-    t_ops    ops;   /* counters used by --bench               */
-    int      strat; /* what the user asked for                */
-    int      picked;/* what actually runs (never adaptive)    */
-    int      bench; /* 1 with --bench                         */
-                            
-}   t_ps;
+Each stack is a linked list of `t_stack` nodes (`value`, `index`, `next`).
+`t_ps` holds both stacks, the operation counters (`t_ops`), the requested
+strategy (`strat`), the one that actually runs (`picked`) and the `bench`
+flag.
+
+### Program flow
+
 ```
-
-### program flow 
+argv ─► parse_flags ─► process_argv ─► push_swap
+                                         ├─ disorder ─► select_strategy
+                                         ├─ dispatch (only if not sorted)
+                                         └─ print_bench (with --bench)
 ```
-argv ──► parse_flags ──► process_argv ──► push_swap ──► print_bench (stderr)
-         (--flags)        (build stack a)      │
-                                               ├─ disorder ──► select_strategy ──► picked
-                                               └─ dispatch (only if not sorted)
-                                                    ├─ size 2 → sort_two
-                                                    ├─ size 3 → sort_three
-                                                    └─ else   → sort_simple / sort_medium / sort_complex
-                                                                       │
-                                                                       ▼
-                                                          do_* wrappers ──► stdout (one op per line)
-                                                                       │      + ops counters
-                                                                       ▼
-                                                          raw ops: sa pb ra rra ... (move nodes only)
-```
-
-
-
-
-## Algorithms
-
-- **Simple:** Sorts small stacks in `push_swap` using a selection-sort style approach (`sort_simple`) by repeatedly extracting the smallest value from stack `A`.
-In each loop iteration, it checks the current size of stack `A` and finds the position of its minimum element (`get_min` and `get_index`).
-`bring_to_top` rotates stack `A` using the shortest direction (`ra` or `rra`) so the minimum value sits at the top.
-`do_pb` pushes that minimum element onto stack `B`, shrinking stack `A` until empty and leaving elements in `B` in descending order.
-Finally, a second loop pushes everything back onto stack `A` (`do_pa`) so the smallest elements emerge on top in sorted ascending order.
-
-
-- **Complex:** Sorts large stacks in `push_swap` using binary radix sort (`sort_complex`) after mapping each node's value to its sorted rank (`0` to `size - 1`) via `assign_index`.
-`get_max_bits` computes the number of bit passes required to represent the largest index (`size - 1`).
-In each bit pass from least to most significant bit, `sort_complex` inspects every element in stack `A`.
-Nodes with a `1` at the current bit stay in stack `A` via `ra`, while nodes with a `0` are pushed to stack `B` via `pb`.
-At the end of each pass, all elements in stack `B` are pushed back onto stack `A` (`pa`), preserving relative order for the next bit.
-
-
-- **Medium:** Sorts medium-sized stacks in `push_swap` using a chunk-based algorithm (`sort_medium`) after normalizing elements into sorted indices (`0` to `size - 1`).
-`get_chunk_size` calculates a dynamic chunk window scaled from `floor(sqrt(size)) * 2.5` to group values into balanced ranges.
-`push_all_chunks` and `push_chunk` scan stack `A`, rotating (`ra`) unmatched elements and pushing (`pb`) values within the active `[start, end]` index range into stack `B`.
-
-`process_nchunk` rotates stack `B` (`rb`) for items below the chunk midpoint to pre-sort smaller values toward the bottom and reduce later moves.
-Finally, `push_back_to_a` extracts elements from stack `B` back onto stack `A` in ascending sorted order.
-## Performance
-
-Targets from the subject:
-
-| Numbers | Pass | Good | Excellent |
-|---|---|---|---|
-| 100 | < 2000 | < 1500 | < 700 |
-| 500 | < 12000 | < 8000 | < 5500 |
-
 
 ## Testing
 
 ```bash
 ARG="4 67 3 87 23"
-./push_swap --complex $ARG | ./checker_linux $ARG      # expect OK
-./push_swap --simple --bench $ARG >/dev/null           # bench only
-./push_swap $ARG | wc -l                               # number of operations
+./push_swap --complex $ARG | ./checker_linux $ARG    # expect OK
+./push_swap --bench $ARG > /dev/null                 # report only
+./push_swap $ARG | wc -l                             # number of operations
 
-# subject style check with 500 numbers
-shuf -i 0-9999 -n 500 > args.txt ; ./push_swap $(cat args.txt) | wc -l
-
-# 100 numbers: checker and bench
-shuf -i 1-500 -n 100 > args.txt ; ./push_swap --bench $(cat args.txt) | 2> bench.txt | ./checker_linux $(cat args.txt)
-
-# test --simple and complex for the same 50 numbers
-shuf -i 1-200 -n 50 > args.txt
-
-./push_swap --bench --simple $(cat args.txt) 2> bench_simple.txt | ./checker_linux $(cat args.txt)
-cat bench_simple.txt
-
-./push_swap --bench --complex $(cat args.txt) 2> bench_complex.txt | ./checker_linux $(cat args.txt)
-cat bench_complex.txt
-
+shuf -i 0-9999 -n 500 > args.txt
+./push_swap --bench $(cat args.txt) 2> bench.txt | ./checker_linux $(cat args.txt)
+cat bench.txt
 ```
 
+## Contributions
 
+| Member | Work |
+|---|---|
+| Sana (`sabzakh`) | parser and input handling, benchmark mode, complex algorithm |
+| Tasnim (`taabdelh`) | medium algorithm, stack operations |
+| Both | simple algorithm and everything else |
 
 ## Resources
 
 - The 42 push_swap subject.
-- Radix sort and selection sort references for the algorithms above.
-- AI assistance (Claude) was used to review the code structure and draft documentation. All code was written and tested by the team.
+- References on selection sort, chunk sorting and quicksort.
+- AI assistance (Claude) was used to review the code and draft documentation.
+  All code was written and tested by the team.
