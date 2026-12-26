@@ -6,7 +6,7 @@
 /*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:53:19 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/08 22:16:00 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/26 17:39:10 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,45 +30,35 @@ void	sort_three(t_ps *ps)
 	}
 }
 
-t_stack	*get_min(t_stack *stack)
+int	is_sorted(t_stack *stack)
 {
-	t_stack	*current;
-	t_stack	*min;
-
-	min = stack;
-	current = stack->next;
-	while (current)
+	while (stack && stack->next)
 	{
-		if (current->value < min->value)
-			min = current;
-		current = current->next;
+		if (stack->value > stack->next->value)
+			return (0);
+		stack = stack->next;
 	}
-	return (min);
+	return (1);
 }
 
-t_stack	*get_max(t_stack *stack)
+void	assign_index(t_stack *stack)
 {
-	t_stack	*current;
-	t_stack	*max;
+	int		rank;
+	t_stack	*curr;
+	t_stack	*other;
 
-	max = stack;
-	current = stack->next;
-	while (current)
+	curr = stack;
+	while (curr)
 	{
-		if (current->value > max->value)
-			max = current;
-		current = current->next;
+		rank = 0;
+		other = stack;
+		while (other)
+		{
+			if (other->value < curr->value)
+				rank++;
+			other = other->next;
+		}
+		curr->index = rank;
+		curr = curr->next;
 	}
-	return (max);
 }
-
-// int	main(void)
-// {
-// 	t_stack *a = node_new(1);
-// 	a->next = node_new(2);
-// 	a->next->next = node_new(3);
-
-// 	printf("%d\n", get_max(a)->value);
-
-// 	return (0);
-// }

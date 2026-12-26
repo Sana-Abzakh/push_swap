@@ -3,71 +3,99 @@
 /*                                                        :::      ::::::::   */
 /*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 19:55:44 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/20 15:32:02 by sabzakh          ###   ########.fr       */
+/*   Created: 2026/12/26 17:36:02 by sabzakh           #+#    #+#             */
+/*   Updated: 2026/12/26 17:36:03 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	get_max_bits(int size)
-{
-	int	bits;
+static void	quick_b(t_ps *ps, int lo, int size);
 
-	bits = 0;
-	while ((size - 1) >> bits)
-		bits++;
-	return (bits);
+static void	split_a(t_ps *ps, int pivot, int move, int stay)
+{
+	int	rotated;
+
+	rotated = 0;
+	while (move > 0)
+	{
+		if (ps->a->index < pivot)
+		{
+			do_pb(ps);
+			move--;
+		}
+		else
+		{
+			do_ra(ps);
+			rotated++;
+		}
+	}
+	if (stack_size(ps->a) > stay)
+		while (rotated--)
+			do_rra(ps);
 }
 
-void	assign_index(t_stack *stack)
+static void	split_b(t_ps *ps, int pivot, int move, int stay)
 {
-	t_stack	*curr;
-	t_stack	*other;
-	int		rank;
+	int	rotated;
 
-	curr = stack;
-	while (curr)
+	rotated = 0;
+	while (move > 0)
 	{
-		rank = 0;
-		other = stack;
-		while (other)
+		if (ps->b->index >= pivot)
 		{
-			if (other->value < curr->value)
-				rank++;
-			other = other->next;
+			do_pa(ps);
+			move--;
 		}
-		curr->index = rank;
-		curr = curr->next;
+		else
+		{
+			do_rb(ps);
+			rotated++;
+		}
 	}
+	if (stack_size(ps->b) > stay)
+		while (rotated--)
+			do_rrb(ps);
+}
+
+static void	quick_a(t_ps *ps, int lo, int size)
+{
+	int	half;
+
+	if (size == 2 && ps->a->index > ps->a->next->index)
+		do_sa(ps);
+	if (size <= 2)
+		return ;
+	half = size / 2;
+	split_a(ps, lo + half, half, size - half);
+	quick_a(ps, lo + half, size - half);
+	quick_b(ps, lo, half);
+}
+
+static void	quick_b(t_ps *ps, int lo, int size)
+{
+	int	half;
+
+	if (size == 2 && ps->b->index < ps->b->next->index)
+		do_sb(ps);
+	if (size <= 2)
+	{
+		while (size--)
+			do_pa(ps);
+		return ;
+	}
+	half = size / 2;
+	split_b(ps, lo + half, size - half, half);
+	quick_a(ps, lo + half, size - half);
+	quick_b(ps, lo, half);
 }
 
 void	sort_complex(t_ps *ps)
 {
-	int	bit;
-	int	max_bits;
-	int	size;
-	int	i;
-
-	if (!ps || !ps->a)
+	if (!ps || !ps->a || is_sorted(ps->a))
 		return ;
 	assign_index(ps->a);
-	size = stack_size(ps->a);
-	max_bits = get_max_bits(size);
-	bit = -1;
-	while (++bit < max_bits)
-	{
-		i = -1;
-		while (++i < size)
-		{
-			if ((ps->a->index >> bit) & 1)
-				do_ra(ps);
-			else
-				do_pb(ps);
-		}
-		while (ps->b)
-			do_pa(ps);
-	}
+	quick_a(ps, 0, stack_size(ps->a));
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:17:37 by sabzakh           #+#    #+#             */
-/*   Updated: 2026/12/21 12:53:11 by sabzakh          ###   ########.fr       */
+/*   Updated: 2026/12/26 17:23:25 by sabzakh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,7 @@ void				do_ss(t_ps *ps);
 
 void				sort_two(t_ps *ps);
 void				sort_three(t_ps *ps);
-int					get_index(t_stack *stack, t_stack *target);
-t_stack				*get_min(t_stack *stack);
-t_stack				*get_max(t_stack *stack);
+
 void				bring_to_top(t_ps *ps, int pos);
 void				sort_simple(t_ps *ps);
 void				print_bench(t_ps *ps, double disorder);

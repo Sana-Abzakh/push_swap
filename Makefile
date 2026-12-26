@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: sabzakh <sabzakh@student.42.fr>            +#+  +:+       +#+         #
+#    By: sabzakh <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/02 14:19:20 by sabzakh           #+#    #+#              #
-#    Updated: 2026/12/20 15:26:45 by sabzakh          ###   ########.fr        #
+#    Updated: 2026/12/26 17:25:24 by sabzakh          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,8 +21,8 @@ LIBFT		= $(LIBFT_DIR)/libft.a
 
 SRCS		= main.c disorder.c parser.c create_stack.c parse_argv.c \
 			push.c swap.c rotate.c reverse_rotate.c \
-			sort_helpers.c sort_helpers2.c simple.c \
-			bench.c bench_helpers.c complex.c meduim.c mhelpers.c
+			sort_helpers.c  simple.c \
+			bench.c bench_helpers.c complex.c meduim.c mhelpers.c 
 
 OBJS		= $(SRCS:.c=.o)
 
