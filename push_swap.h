@@ -80,6 +80,7 @@ void				do_sa(t_ps *ps);
 void				do_sb(t_ps *ps);
 void				do_ss(t_ps *ps);
 
+int					push_swap(t_ps *ps);
 void				sort_two(t_ps *ps);
 void				sort_three(t_ps *ps);
 
@@ -91,6 +92,7 @@ int					is_sorted(t_stack *stack);
 
 void				assign_index(t_stack *stack);
 void				sort_complex(t_ps *ps);
+void				quick_b(t_ps *ps, int lo, int size);
 
 void				sort_medium(t_ps *ps);
 void				push_back_to_a(t_ps *ps);

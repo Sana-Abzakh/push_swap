@@ -12,8 +12,6 @@
 
 #include "push_swap.h"
 
-static void	quick_b(t_ps *ps, int lo, int size);
-
 static void	split_a(t_ps *ps, int pivot, int move, int stay)
 {
 	int	rotated;
@@ -74,7 +72,7 @@ static void	quick_a(t_ps *ps, int lo, int size)
 	quick_b(ps, lo, half);
 }
 
-static void	quick_b(t_ps *ps, int lo, int size)
+void	quick_b(t_ps *ps, int lo, int size)
 {
 	int	half;
 
