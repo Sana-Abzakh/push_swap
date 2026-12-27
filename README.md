@@ -85,7 +85,7 @@ can cost up to about `n / 2` rotations.
 
 ### Medium: chunks, O(n√n)
 
-Ranks are split into chunks of size `floor(sqrt(n)) * 5 / 2`. For each chunk,
+Ranks are split into chunks of size `floor(sqrt(n))`. For each chunk,
 `a` is rotated and matching elements are pushed to `b`. Those in the lower
 half of the chunk are rotated to the bottom of `b`, which keeps large values
 near the ends.
