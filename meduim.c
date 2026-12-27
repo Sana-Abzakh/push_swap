@@ -22,7 +22,7 @@ static int	get_chunk_size(int size)
 	while (chunk_size <= size / chunk_size)
 		chunk_size++;
 	chunk_size--;
-	return ((chunk_size * 5) / 2);
+	return (chunk_size);
 }
 
 static void	process_nchunk(t_ps *ps, int start, int end)
